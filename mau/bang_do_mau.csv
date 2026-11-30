@@ -1,0 +1,6 @@
+# lab=L8.3; commit=<hash>; board=FK723M1; sysclk_mhz=550; dcache=on; card=Kingston 32GB U1; date=YYYY-MM-DD
+# cot: mau_so (thu tu), kich_thuoc_khoi_byte, dia_chi_block, thoi_gian_us (tu luc gui lenh toi het busy), ghi_chu
+mau_so,kich_thuoc_khoi_byte,dia_chi_block,thoi_gian_us,ghi_chu
+0,32768,1000000,1840,
+1,32768,1000064,1795,
+2,32768,1000128,251230,garbage collection?

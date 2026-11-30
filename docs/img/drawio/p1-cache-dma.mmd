@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant CPU
+  participant C as D-cache
+  participant RAM
+  participant DMA
+  Note over CPU,DMA: Kịch bản 1 – CPU ghi, DMA đọc (ví dụ đẩy ảnh ra LCD)
+  CPU->>C: ghi pixel (nằm lại trong cache)
+  Note over RAM: RAM vẫn giữ dữ liệu cũ
+  DMA->>RAM: đọc buffer
+  RAM-->>DMA: dữ liệu CŨ (sai)
+  Note over CPU,C: Sửa: CLEAN cache vùng đó trước khi bật DMA
+  Note over CPU,DMA: Kịch bản 2 – DMA ghi, CPU đọc (ví dụ DCMI ghi frame)
+  DMA->>RAM: ghi frame mới
+  CPU->>C: đọc buffer
+  C-->>CPU: bản CŨ còn trong cache (sai)
+  Note over CPU,C: Sửa: INVALIDATE cache vùng đó sau khi DMA xong

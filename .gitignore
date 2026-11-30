@@ -1,0 +1,13 @@
+# tạm khi kiểm tra bản dựng
+docs/img/render/
+# bộ nhớ đệm tra giá CXT
+tools/*_cache.json
+tools/__pycache__/
+# script sửa một lần, có đường dẫn máy cá nhân
+tools/fix_phase1_review.py
+# tài liệu hãng: bản quyền, không đưa lên repo
+datasheets/*.pdf
+datasheets/**/*.pdf
+# file khoá tạm của trình soạn thảo
+.~lock.*
+~$*
