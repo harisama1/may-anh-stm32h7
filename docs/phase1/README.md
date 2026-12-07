@@ -10,10 +10,10 @@
 
 | # | Chương | Chủ đề chính | Đường lõi (cho gate) |
 |---|---|---|---|
-| 00 | [00_board_va_moi_truong.md](00_board_va_moi_truong.md) | Hiểu board FK723M1, lập pin map, dụng cụ đo, nhật ký | L0.1–L0.4 |
+| 00 | [00_board_va_moi_truong.md](00_board_va_moi_truong.md) | Hiểu board FK STM32H750VBT6, lập pin map, dụng cụ đo, nhật ký | L0.1–L0.4 |
 | 01 | [01_toolchain_build.md](01_toolchain_build.md) | Biên dịch, liên kết, startup, linker script, HAL/LL/thanh ghi | L1.1, L1.2 |
 | 01b | [01b_ngon_ngu_c_cho_embedded.md](01b_ngon_ngu_c_cho_embedded.md) | volatile, thứ tự byte, căn lề, bẫy số nguyên, float vs fixed-point | L1b.1–L1b.3 |
-| 02 | [02_cortex_m7_bo_nho_cache_mpu.md](02_cortex_m7_bo_nho_cache_mpu.md) | Bản đồ bộ nhớ, bus matrix, cache, MPU, TCM, ai truy cập được đâu, flash ngoài OCTOSPI | L2.1–L2.3 |
+| 02 | [02_cortex_m7_bo_nho_cache_mpu.md](02_cortex_m7_bo_nho_cache_mpu.md) | Bản đồ bộ nhớ, bus matrix, cache, MPU, TCM, ai truy cập được đâu, flash ngoài QUADSPI | L2.1–L2.3 |
 | 03 | [03_clock_debug_fault.md](03_clock_debug_fault.md) | Cây clock, khởi động, các kênh debug, phân tích HardFault, đồng hồ RTC | L3.1, L3.3, L3.6 |
 | 04 | [04_gpio_ngat_nut_bam.md](04_gpio_ngat_nut_bam.md) | GPIO, EXTI, timer, 7 cách chống dội phím, sự kiện nút | L4.1, L4.3 |
 | 05 | [05_cam_bien_ov5640_sccb.md](05_cam_bien_ov5640_sccb.md) | Cảm biến ảnh, nguồn & XCLK, SCCB/I2C 5 cách, test pattern | L5.1, L5.2, L5.4, L5.5 |
@@ -25,6 +25,7 @@
 | 11 | [11_quay_video_avi.md](11_quay_video_avi.md) | MJPEG, AVI/RIFF, tính buffer, điều khiển bitrate | L11.1–L11.3 |
 | 12 | [12_usb.md](12_usb.md) | USB từ gói tin đến class: CDC, MSC, DFU, UVC, composite | L12.1, L12.3 |
 | 13 | [13_bootloader.md](13_bootloader.md) | Boot của H7, 7 cách nạp, A/B, rollback, tới secure boot | L13.1–L13.6 |
+| 13a | [13a_lo_trinh_bootloader_nguoi_moi.md](13a_lo_trinh_bootloader_nguoi_moi.md) | **Lộ trình cho người mới**: công cụ, video, cách đọc tài liệu, 18 câu hỏi, nạp qua USB/UART | Chặng 0–3 |
 | 14 | [14_nguon_va_do_dong.md](14_nguon_va_do_dong.md) | Đo dòng, chế độ năng lượng, ADC đo pin/nhiệt độ, ước lượng pin → gate G2 | L14.1–L14.4, L14.6 |
 | 15 | [15_tin_cay_va_kiem_thu.md](15_tin_cay_va_kiem_thu.md) | Watchdog, xử lý lỗi, unit test trên PC, HIL, CI | L15.1, L15.4 |
 | 16 | [16_capstone_phase1.md](16_capstone_phase1.md) | Bài tập lớn: firmware máy ảnh v0.1 + thang kiểm chứng | Toàn bộ |
@@ -128,7 +129,7 @@ Cách đo: DWT CYCCNT / logic analyzer kênh 0=VSYNC 1=GPIO debug / ...
 Kết quả: (bảng, CSV ở nhat_ky/data/l6_2.csv, ảnh ở nhat_ky/img/l6_2_*.png)
 So với dự đoán: dự đoán ..., đo ..., chênh vì ...
 Bài học / bẫy gặp phải: ...
-Trích dẫn: RM0468 §..., trang ...
+Trích dẫn: RM0433 §..., trang ...
 ```
 
 Báo cáo cuối được dựng từ các mục này. **Số không có trong nhật ký coi như chưa đo.**
@@ -149,10 +150,10 @@ Tên tài liệu đã biết, số trang để trống cho tới khi bạn mở 
 
 | Mã | Tên | Dùng ở chương |
 |---|---|---|
-| DS STM32H723 | Datasheet STM32H723xE/G | 00, 03, 14 |
-| **RM0468** | Reference manual STM32H723/733, H725/735, H730 | Gần như mọi chương |
+| DS STM32H750 | Datasheet STM32H750xB | 00, 03, 14 |
+| **RM0433** | Reference manual STM32H742, H743/753, H750 | Gần như mọi chương |
 | **PM0253** | Programming manual Cortex-M7 cho STM32F7/H7 | 02, 03 |
-| ES (errata) STM32H72x/73x | Errata sheet: lỗi silicon đã biết | Tất cả, **đọc trước khi debug lâu** |
+| ES (errata) STM32H74x/75x | Errata sheet: lỗi silicon đã biết | Tất cả, **đọc trước khi debug lâu** |
 | AN4891 | Kiến trúc hệ thống và hiệu năng STM32H72x/73x/74x/75x | 02, 06 |
 | AN4839 | Cache L1 trên STM32F7/H7 | 02 |
 | AN4838 | Quản lý MPU trên STM32 | 02 |

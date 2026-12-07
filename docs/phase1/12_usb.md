@@ -23,8 +23,10 @@
 - **Descriptor**: Device → Configuration → Interface (→ IAD cho composite) → Endpoint, cộng String descriptor.
 - **Enumeration**: cắm → reset → GET_DESCRIPTOR(device, 8/18 B) → SET_ADDRESS → GET_DESCRIPTOR(config) → SET_CONFIGURATION → class requests.
 
-### 2.2 Phần cứng H723
-- **USB OTG HS** controller nhưng chỉ có **PHY Full-Speed nội**. Muốn High-Speed 480 Mbit/s phải gắn PHY ULPI ngoài.
+### 2.2 Phần cứng H750
+- H750 có **hai** khối USB: **OTG_HS** (USB1; tốc độ cao cần PHY ULPI gắn ngoài, nếu không thì chạy Full-Speed qua PHY
+  nội) và **OTG_FS** (USB2, chân PA11/PA12). Board của bạn nối cổng USB-C vào khối nào: kiểm schematic.
+  [CHƯA KIỂM: đối chiếu RM0433 chương USB OTG]
 - D+ pull-up 1.5 kΩ có sẵn trong chip. Clock 48 MHz: HSI48 + **CRS** đồng bộ theo SOF, hoặc PLL3Q.
 - **VBUS sensing**: phát hiện cắm cáp (cần chia áp nếu chân không chịu 5 V) → dùng để chuyển máy ảnh sang chế độ USB.
 
@@ -124,6 +126,6 @@ status stage).
 ## 7. Tài liệu
 - **USB 2.0 Specification** (usb.org), chương 5, 8, 9.
 - Class specs: **CDC 1.2 + PSTN**, **MSC BOT 1.0** + SCSI (SPC/SBC), **DFU 1.1**, **UVC 1.5**.
-- RM0468: OTG_HS, CRS. **UM1734**. Tài liệu TinyUSB.
+- RM0433: OTG_HS, CRS. **UM1734**. Tài liệu TinyUSB.
 - *USB in a NutShell* (Beyond Logic): đọc hiểu, không phải chứng cứ.
 - Video: **Ben Eater** `How does USB work`, `STM32 USB training` (ST MOOC), `Wireshark usbmon`.

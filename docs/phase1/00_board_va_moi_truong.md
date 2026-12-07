@@ -1,4 +1,4 @@
-# Ch.00 – Hiểu board FK723M1, lập pin map, chuẩn bị môi trường
+# Ch.00 – Hiểu board FK STM32H750VBT6, lập pin map, chuẩn bị môi trường
 
 > **Vì sao cần cho máy ảnh:** Firmware đúng mà chân sai thì camera vẫn "chết". Mọi chương sau đều dựa vào bảng chân (pin map) lập ở đây.
 >
@@ -8,7 +8,7 @@
 
 ## 1. Mục tiêu
 
-- Biết **chính xác** chân nào của STM32H723 đi tới đâu trên board FK723M1-ZGT6: camera, SD, LCD, USB, UART,
+- Biết **chính xác** chân nào của STM32H750 đi tới đâu trên board FK STM32H750VBT6: camera, SD, LCD, USB, UART,
   nút, LED, flash ngoài. Không đoán từ ảnh sản phẩm.
 - Có bảng **pin map dự án** (dùng cho cả Phase 1 và Phase 2) và biết vì sao mỗi chân được chọn.
 - Có môi trường debug ổn định: ST-Link nối được, đo được tín hiệu bằng logic analyzer, có nhật ký.
@@ -23,7 +23,7 @@ Nếu firmware chọn AF khác với chân đã đi dây, camera sẽ "chết" d
 khớp nhau:
 
 1. **Schematic của board** (FANKE): chân MCU nào nối tới chân FPC nào.
-2. **Bảng AF trong datasheet STM32H723** (bảng "Alternate function" theo từng port): chân đó có AF nào.
+2. **Bảng AF trong datasheet STM32H750** (bảng "Alternate function" theo từng port): chân đó có AF nào.
 3. **Đo thực tế**: thông mạch bằng đồng hồ vạn năng, hoặc toggle GPIO và đo tại chân FPC.
 
 ### 2.2 Chân "đặc biệt" phải biết trước
@@ -34,7 +34,7 @@ khớp nhau:
 | Boot | BOOT0 (chân riêng) | Chọn chạy từ flash hay ROM bootloader (Ch.13) |
 | Thạch anh | PH0/PH1 (HSE), PC14/PC15 (LSE) | Không dùng làm GPIO khi có thạch anh |
 | USB | PA11/PA12 (OTG FS) | Cố định, không đổi được |
-| Chân analog "kép" | PA0_C, PA1_C, PC2_C, PC3_C | Trên H7 có chân có công tắc analog nội, cách dùng đặc biệt. Đọc RM0468 phần SYSCFG |
+| Chân analog "kép" | PA0_C, PA1_C, PC2_C, PC3_C | Trên H7 có chân có công tắc analog nội, cách dùng đặc biệt. Đọc RM0433 phần SYSCFG |
 | Chân dùng chung trên board | Chân DCMI vừa ra FPC vừa ra header | Nối thêm thiết bị vào header sẽ phá tín hiệu camera |
 
 ### 2.3 Dụng cụ đo: hiểu giới hạn
@@ -61,8 +61,8 @@ khớp nhau:
 ## 4. Lab
 
 ### L0.1 – Thu thập tài liệu board
-1. Xin shop schematic FANKE FK723M1 + code mẫu. Lưu vào `datasheets/fk723m1/`.
-2. Tải DS STM32H723, RM0468, errata STM32H72x/73x.
+1. Xin shop schematic FANKE FK STM32H750VBT6 + code mẫu. Lưu vào `datasheets/fk723m1/`.
+2. Tải DS STM32H750, RM0433, errata STM32H74x/75x.
 3. Ghi vào `datasheets/README.md`: tên file, phiên bản, ngày tải, nguồn.
 
 **Đạt:** có đủ 3 tài liệu ST + schematic (hoặc ghi rõ "shop không có schematic", chuyển sang cách D).
@@ -73,7 +73,7 @@ Copy mẫu `mau/pin_map.csv` thành `phase1_module/pin_map.csv` rồi điền. C
 
 Các nhóm cần có: SWD, UART log, DCMI (D0–D7, PIXCLK, HSYNC, VSYNC), SCCB (SCL, SDA), camera PWDN/RESET/XCLK,
 SDMMC (CK, CMD, D0–D3, card detect nếu có), FMC cho LCD 8080 (D0–D7, NE1, NOE, NWE, A-chân làm RS), USB, nút, LED,
-flash ngoài (OCTOSPI).
+flash ngoài (QUADSPI).
 
 Gợi ý:
 - Với LCD 8080 bạn nối dây ngoài vào header. Hãy **chọn chân FMC không trùng** chân DCMI/SDMMC mà board đã dùng.
@@ -113,6 +113,6 @@ Gợi ý:
 3. Vì sao logic analyzer 24 MS/s có thể "giải mã" UART 1 Mbaud nhưng không xem được PCLK 24 MHz?
 
 ## 7. Tài liệu
-- DS STM32H723: bảng pinout + bảng alternate function.
-- RM0468: chương GPIO, SYSCFG.
+- DS STM32H750: bảng pinout + bảng alternate function.
+- RM0433: chương GPIO, SYSCFG.
 - Video: `STM32 alternate function explained`, `PulseView sigrok tutorial`.

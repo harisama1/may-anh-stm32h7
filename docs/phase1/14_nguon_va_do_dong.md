@@ -18,7 +18,7 @@
 `P_dyn ≈ α·C·V²·f` (chuyển mạch) + `P_static` (rò). → Giảm **f** (DVFS) giảm tuyến tính; giảm **V** (VOS) giảm bình
 phương; **tắt clock** ngoại vi không dùng (clock gating) bỏ phần α của nó.
 
-### 2.2 Chế độ năng lượng của H7 (chi tiết: RM0468 chương PWR)
+### 2.2 Chế độ năng lượng của H7 (chi tiết: RM0433 chương PWR)
 | Chế độ | CPU | Clock | RAM | Thức dậy | Ghi chú |
 |---|---|---|---|---|---|
 | Run | Chạy | Đủ | Giữ | — | VOS0…VOS3 |
@@ -45,7 +45,7 @@ không chỉ mAh.
 |---|---|---|
 | A. Clock gating ngoại vi không dùng | Tắt clock USB khi không cắm, DMA2D khi không vẽ | Nhỏ nhưng miễn phí |
 | B. WFI trong idle (FreeRTOS idle hook / tickless) | Mọi lúc CPU rảnh | Trung bình |
-| C. DVFS: 550 → 275 → 137 MHz | Preview không cần 550 MHz | Lớn ở lõi |
+| C. DVFS: 480 → 240 → 120 MHz | Preview không cần 480 MHz | Lớn ở lõi |
 | D. VOS thấp hơn (đi kèm C) | Như C | Thêm |
 | E. Tắt cảm biến (PWDN) khi không preview | Menu, playback, USB | Lớn (cảm biến ~100+ mA [ASSUME]) |
 | F. Đèn nền LCD PWM / tắt LCD | Khi quay lâu, tự tắt màn sau N s | Rất lớn (đèn nền thường là tải lớn nhất) |
@@ -98,7 +98,7 @@ quyết định tụ bulk và giới hạn dòng IC nguồn ở Phase 2.
 
 ### L14.6 – ADC: đo điện áp pin và nhiệt độ chip (lõi)
 **Nguyên lý ngắn:**
-- ADC biến điện áp thành số. ADC1/ADC2 của H723 là 16 bit, ADC3 là 12 bit. ADC so điện áp vào với
+- ADC biến điện áp thành số. H750 có ADC1, ADC2, ADC3 đều 16 bit [CHƯA KIỂM: datasheet H750]. ADC so điện áp vào với
   **VREF+**. Kết quả = V_in / VREF × (2ⁿ − 1).
 - **VREF không chính xác tuyệt đối.** Chip có điện áp chuẩn nội **VREFINT** và hệ số hiệu chuẩn ghi sẵn ở nhà máy
   (địa chỉ ô nhớ chứa hệ số ghi trong datasheet). Đo VREFINT để suy ra VREF thật → kết quả chính xác hơn.
@@ -130,7 +130,7 @@ Các bước:
 - **Fuel gauge**: đo theo điện áp (rẻ, sai khi có tải), đếm coulomb, hay mô hình kết hợp (ModelGauge kiểu MAX17048).
   Chọn ở Phase 2; đọc datasheet của hãng.
 - **Đường cong xả LiPo** và hiện tượng điện áp sụt khi dòng đỉnh → brown-out (BOR, Ch.15).
-- **Nhiệt**: 550 MHz + camera trong hộp kín. Đo nhiệt độ chip bằng cảm biến nội (ADC) theo thời gian quay.
+- **Nhiệt**: 480 MHz + camera trong hộp kín. Đo nhiệt độ chip bằng cảm biến nội (ADC) theo thời gian quay.
 - **Ước lượng năng lượng trong RTOS**: Tracealyzer/tự viết log thời gian ở từng trạng thái.
 
 ## 6. Tự kiểm tra
@@ -140,7 +140,7 @@ Các bước:
 4. Vì sao không nên chỉ dùng mAh để so sánh pin khi có bộ buck-boost?
 
 ## 7. Tài liệu
-- RM0468 PWR, RCC (clock gating). DS STM32H723: bảng dòng tiêu thụ theo chế độ (để so với đo).
+- RM0433 PWR, RCC (clock gating). DS STM32H750: bảng dòng tiêu thụ theo chế độ (để so với đo).
 - INA226 datasheet (TI). AN về chế độ năng lượng thấp H7 [tìm số AN].
 - Datasheet OV5640 (dòng active/standby), ILI9341 (sleep), SD spec (dòng tối đa theo class).
 - Video: `measuring current consumption microcontroller shunt`, `STM32H7 OLT PWR low power`, `Dave Jones uCurrent` (EEVblog: hiểu burden voltage).

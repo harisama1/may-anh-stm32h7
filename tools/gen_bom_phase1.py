@@ -11,16 +11,15 @@ import os
 NGAY_TRA = "2026-11-29"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CXT = "https://linhkien.cxtvn.com/"
-SHOPEE_BOARD = "https://shopee.vn/B%E1%BA%A3ng-M%E1%BA%A1ch-Ph%C3%A1t-Tri%E1%BB%83n-STM32H723ZGT6-STM32-STM32H723-Core-i.972724310.25607767342"
 
 # (nhóm, món, quy cách cần mua, SL, đơn giá VND theo gói/cái hoặc None, nơi mua, link, dùng ở, kiểm tra trước khi mua)
 ITEMS = [
     ("Đã có", "Thẻ microSD", "Kingston 32 GB (loại bán kèm Raspberry Pi)", 1, 0, "Đã có", "", "Ch.08, 10, 11",
      "Xem ký hiệu U1/V10 in trên thẻ, ghi vào nhật ký"),
-    ("Đã có", "Mạch nạp/debug", "ST-Link", 1, 0, "Đã có", "", "Mọi chương", "Kiểm board có ra chân SWD (PA13/PA14) không"),
+    ("Đã có", "Mạch nạp/debug", "ST-Link V2", 1, 0, "Đã có", "", "Mọi chương", "Kiểm board có ra chân SWD (PA13/PA14) không"),
+    ("Đã có", "Board phát triển", "FANKE FK STM32H750VBT6 V1.1 (chip STM32H750VBT6, LQFP100, 128 KB flash trong)", 1, 0,
+     "Đã có", "", "Mọi chương", "Xin shop schematic: SWD, BOOT0, flash QSPI, đầu nối camera/LCD, khe SD, thạch anh"),
 
-    ("Bắt buộc", "Board phát triển", "FANKE FK723M1-ZGT6 V1.0, bản \"Bảng lõi\" (không kèm LCD)", 1, 706967, "Shopee (shop JIEJUN)",
-     SHOPEE_BOARD, "Mọi chương", "Hỏi shop: SWD ở đâu, pinout FPC camera, có flash QSPI không, xin schematic"),
     ("Bắt buộc", "Camera", "Module OV5640 **bản AF** (có motor lấy nét), FPC 24 chân bước 0.5 mm", 1, None, "Shopee",
      "", "Ch.05, 06, 10, 11; Phase 3 AF", "Pinout FPC phải khớp đầu nối CAMERA của board (đối chiếu schematic board)"),
     ("Bắt buộc", "Màn hình", "LCD 2.4\" ILI9341 giao tiếp **song song 8080** (8 hoặc 16 bit)", 1, 155000, "CXT",
@@ -68,7 +67,7 @@ ITEMS = [
      "Phase 1 không hàn chip dán: dùng bản DIP. Cổng đảo, nên logic nút bị đảo, ghi chú trong code"),
     ("Tuỳ chọn", "Module thẻ SD SPI", "Module đọc thẻ microSD giao tiếp SPI", 1, None, "Shopee", "",
      "Ch.08 L8.1 (driver SPI tự viết)", "Hoặc dùng khe SD trên board ở chế độ GPIO/SPI nếu được"),
-    ("Tuỳ chọn", "Flash ngoài", "Module flash W25Q128 (hoặc W25Q64) ra chân 2.54 mm", 1, None, "Shopee", "",
+    ("Tuỳ chọn", "Flash ngoài", "Module flash W25Q128 (hoặc W25Q64) ra chân 2.54 mm: chỉ khi board H750 không có sẵn flash QSPI", 1, None, "Shopee", "",
      "Ch.02 L2.7", "Chỉ khi board không có sẵn flash. CXT chỉ bán chip SOIC-8, Phase 1 dùng module"),
     ("Tuỳ chọn", "Relay", "Module 1 relay 5 V có opto cách ly", 1, 70000, "CXT",
      CXT + "13068-module-1-relay-5v-30a-voi-opto-cach-ly-gom-de.html", "Ch.08 L8.6, Ch.13 L13.4 (cắt nguồn tự động)",
@@ -96,7 +95,7 @@ def main():
                         "" if gia is None else gia * sl, noi, link, dung, kiem])
 
     L = ["# Phụ lục – BOM Phase 1: những gì cần mua cho phần firmware trên module", "",
-         f"> Giá bán lẻ tra trên linhkien.cxtvn.com ngày {NGAY_TRA} (bằng `tools/cxt.py`), giá board lấy từ trang Shopee bạn gửi.",
+         f"> Giá bán lẻ tra trên linhkien.cxtvn.com ngày {NGAY_TRA} (bằng `tools/cxt.py`), board đã có (FK STM32H750VBT6 V1.1).",
          "> Ô giá \"—\" là món **không có ở CXT và Hshop**: tự tra trên Shopee rồi điền vào `tools/gen_bom_phase1.py`.",
          "> **Phase 1 chỉ dùng module** (cắm dây, không hàn chip dán). Chip trần và mạch tự hàn để dành cho Phase 2.",
          "> Bảng này sinh tự động: sửa trong script rồi chạy lại, không sửa tay ở đây. Bản CSV: `phase1_module/BOM_phase1.csv`.", "",
@@ -129,8 +128,8 @@ def main():
             L.append(f"| {n} | **{mon}**: {qc} | {tien} | {noi_txt} | {dung} | {kiem or '—'} |")
         L.append("")
     L += ["## 6. Thứ tự mua đề xuất", "",
-          "1. Hỏi shop board về SWD và pinout FPC camera. Chưa có câu trả lời thì **chưa mua OV5640** (dễ mua sai pinout).",
-          "2. Mua board + logic analyzer + USB-UART + dây cắm + breadboard + nút + điện trở/tụ: đủ làm Ch.00–04.",
+          "1. Xin shop schematic board FK STM32H750VBT6 V1.1 (SWD, BOOT0, đầu nối camera). Chưa biết pinout đầu nối camera thì **chưa mua OV5640** (dễ mua sai).",
+          "2. Mua logic analyzer + USB-UART + dây cắm + breadboard + nút + điện trở/tụ: đủ làm Ch.00–04 và lộ trình bootloader.",
           "3. Có schematic board rồi mới mua OV5640 AF (đúng pinout) và LCD 8080 (đã xác nhận giao tiếp): cho Ch.05–07.",
           "4. Mua INA226 trước khi tới Ch.14 (gate G2).",
           "5. Nhóm Nên có / Tuỳ chọn mua khi tới đúng lab cần dùng.", ""]

@@ -4,7 +4,7 @@
 > và chứng minh nó đạt yêu cầu bằng một **thang kiểm chứng** có tiêu chí đạt/không đạt. Bạn tự thiết kế, tự viết. Tôi
 > chỉ đưa đặc tả, gợi ý và câu hỏi.
 
-## 1. Đặc tả firmware v0.1 (trên FK723M1, không SDRAM)
+## 1. Đặc tả firmware v0.1 (trên FK STM32H750VBT6, không SDRAM)
 
 | ID | Yêu cầu v0.1 | Liên quan |
 |---|---|---|

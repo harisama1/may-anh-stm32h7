@@ -174,22 +174,26 @@ def avi_struct():
 
 def flash_layout():
     d = D()
-    parts = [("0x0800 0000", "Bootloader", "128 KB (1 sector). Khoá ghi WRP ở bản bảo mật", RED, 1),
-             ("0x0802 0000", "Slot A (app)", "384 KB (3 sector)", BLUE, 3),
-             ("0x0808 0000", "Slot B (app mới / staging)", "384 KB (3 sector)", GRN, 3),
-             ("0x080E 0000", "Metadata / cấu hình", "128 KB (1 sector): trạng thái slot, bộ đếm phiên bản", YEL, 1)]
-    y, unit = 0, 36
-    for addr, name, desc, st, n in parts:
+    d.text(0, 0, 380, 24, "<b>Flash trong STM32H750</b> (128 KB = 1 sector)")
+    d.text(0, 28, 110, 24, "0x0800 0000", TXT + "fontFamily=Courier New;fontSize=12;")
+    d.box(120, 40, 260, 110, "<b>Bootloader</b><br>bật clock, bật QUADSPI memory-mapped,<br>kiểm tra image, nhảy sang app", RED)
+    d.text(0, 138, 110, 24, "0x0802 0000", TXT + "fontFamily=Courier New;fontSize=12;")
+    d.text(120, 160, 270, 60, "Chỉ 1 sector: cập nhật bootloader = xoá toàn bộ flash trong. Cứu bằng ROM bootloader (BOOT0)",
+           TXT + "fontSize=11;whiteSpace=wrap;")
+    x0 = 470
+    d.text(x0, 0, 420, 24, "<b>Flash QSPI ngoài</b> (map vào 0x9000 0000, ví dụ 8 MB)")
+    parts = [("0x9000 0000", "Slot A (app, chạy XIP)", BLUE, 3), ("0x9030 0000", "Slot B (app mới / staging)", GRN, 3),
+             ("0x9060 0000", "Metadata (64 KB, ghi theo sector 4 KB)", YEL, 0.6), ("0x9061 0000", "Dữ liệu: font, icon, ...", GRY, 1.4)]
+    y, unit = 40, 36
+    for addr, name, st, n in parts:
         h = unit * n
-        d.text(0, y - 12, 110, 24, addr, TXT + "fontFamily=Courier New;fontSize=12;")
-        d.box(120, y, 260, h, f"<b>{name}</b>", st)
-        d.text(392, y, 360, h, desc, TXT + "fontSize=12;")
+        d.text(x0, y - 12, 110, 24, addr, TXT + "fontFamily=Courier New;fontSize=12;")
+        d.box(x0 + 120, y, 260, h, f"<b>{name}</b>", st)
         y += h
-    d.text(0, y - 12, 110, 24, "0x0810 0000", TXT + "fontFamily=Courier New;fontSize=12;")
-    d.text(120, y + 14, 600, 22, "Flash 1 MB, 1 bank, sector 128 KB: xoá nhỏ nhất là 1 sector, ghi theo flash-word 32 byte",
-           TXT + "fontSize=12;")
+    d.text(x0, y - 12, 110, 24, "0x9080 0000", TXT + "fontFamily=Courier New;fontSize=12;")
+    d.text(x0 + 120, y + 12, 300, 40, "Dung lượng và địa chỉ là ví dụ [ASSUME]: theo chip flash thật trên board",
+           TXT + "fontSize=11;")
     d.save("p1-bo-cuc-flash")
-
 
 def struct_padding():
     d = D()
@@ -218,7 +222,7 @@ def kien_truc():
     d.edge(usb, sac); d.edge(sac, pin, "", "startArrow=block;startFill=1;"); d.edge(pin, fg, "", "endArrow=none;")
     d.edge(sac, bb); d.edge(bb, ldo)
     btn = d.node(20, 290, "5 nút bấm", BLUE, 150, 60)
-    mcu = d.node(300, 280, "<b>STM32H723ZGT6</b><br>Cortex-M7 550 MHz, 1 MB flash", RED, 300, 80)
+    mcu = d.node(300, 280, "<b>STM32H7</b><br>dev: H750VBT6 (480 MHz, 128 KB flash)<br>PCB: chốt ở Phase 2", RED, 300, 80)
     cam = d.node(700, 290, "Camera OV5640<br>DCMI 8 bit + SCCB + XCLK", BLUE, 180, 60)
     d.edge(btn, mcu); d.edge(cam, mcu)
     d.edge(bb, mcu, "3V3", "dashed=1;exitX=0.5;exitY=1;entryX=0.75;entryY=0;")

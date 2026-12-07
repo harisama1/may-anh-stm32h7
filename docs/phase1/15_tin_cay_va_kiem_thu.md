@@ -123,7 +123,7 @@ Chạy addon trên driver của bạn, phân loại vi phạm: cái nào có lý
 4. Fuzzer tìm ra crash khi chuỗi lệnh `WRITE` có `len` = 0xFFFF. Lỗi gì, và tại sao kiểm thử thông thường không thấy?
 
 ## 7. Tài liệu
-- RM0468: IWDG, WWDG, PWR (BOR), RCC (reset flags).
+- RM0433: IWDG, WWDG, PWR (BOR), RCC (reset flags).
 - Unity/Ceedling, CppUTest docs; LLVM libFuzzer docs.
 - James Grenning, *Test-Driven Development for Embedded C* (sách).
 - Video: Samek các bài *testing* + *assertions/design by contract*; `unit testing embedded C Unity Ceedling`;

@@ -35,7 +35,7 @@ vào cảm biến), **SIO_C/SIO_D** (SCCB), **PWDN**, **RESETB**.
   (lõi số, có thể dùng regulator nội).
 - Module mua sẵn thường có LDO trên module hoặc cần board chủ cấp. **Kiểm ở Ch.00 (câu hỏi shop).**
 - **Mức logic:** nếu DOVDD = 2.8 V thì chân DVP ra mức cao 2.8 V. STM32 ở 3.3 V đọc 2.8 V là mức cao (ngưỡng VIH
-  khoảng 0.7×VDD = 2.31 V, đối chiếu bảng I/O của datasheet H723) → tạm ổn nhưng **biên độ hẹp**. Tính biên trong nhật ký. Nếu DOVDD = 1.8 V
+  khoảng 0.7×VDD = 2.31 V, đối chiếu bảng I/O của datasheet H750) → tạm ổn nhưng **biên độ hẹp**. Tính biên trong nhật ký. Nếu DOVDD = 1.8 V
   thì **không đọc được** nếu thiếu dịch mức. Đây là quyết định cho Phase 2.
 - Trình tự điển hình: cấp DOVDD → AVDD → DVDD, giữ PWDN cao/RESETB thấp, chờ, nhả PWDN, chờ, nhả RESETB, chờ ≥ 20 ms
   rồi mới SCCB. Đúng thời gian phải lấy từ datasheet.
@@ -157,6 +157,6 @@ Nạp blob qua SCCB (cách C), kiểm tra trạng thái firmware, gửi lệnh s
 - OV5640 datasheet (OmniVision): Power, SCCB, Register tables, Test pattern.
 - OV5640 Software Application Note, Auto Focus Camera Module Application Note (OmniVision).
 - Linux `drivers/media/i2c/ov5640.c`, Espressif `esp32-camera` (đối chiếu).
-- RM0468: I2C (TIMINGR), RCC (MCO).
+- RM0433: I2C (TIMINGR), RCC (MCO).
 - NXP UM10204 *I2C-bus specification* (chuẩn I2C gốc).
 - Video: `how image sensor works rolling shutter`, `Bayer filter demosaicing explained`, `I2C protocol explained`.

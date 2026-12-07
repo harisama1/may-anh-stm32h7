@@ -12,8 +12,8 @@ sau đó tiến tới một sản phẩm dùng thật. Kết quả công bố pu
 
 | Phase | Nội dung | Thời gian |
 |---|---|---|
-| **P1 – Module** | Board dev FK723M1-ZGT6 + các module rời. Viết firmware nền và điều khiển máy ảnh | Tuần 1–10, song song với P2 |
-| **P2 – PCB** | Board riêng dùng STM32H723ZGT6 + SDRAM, chạy lại firmware của P1 | Tuần 1–11, đồng bộ với P1 qua các gate |
+| **P1 – Module** | Board dev FK STM32H750VBT6 V1.1 + các module rời. Viết firmware nền và điều khiển máy ảnh | Tuần 1–10, song song với P2 |
+| **P2 – PCB** | Board riêng dùng STM32H7 (chip chốt lại ở Phase 2: H723ZG hoặc H750ZB) + SDRAM, chạy lại firmware của P1 | Tuần 1–11, đồng bộ với P1 qua các gate |
 | **P3 – Xử lý ảnh / AI** | AE/AWB/AF tự viết, bộ lọc, nhận diện cảnh, phát hiện khuôn mặt | **Sau** khi PCB và firmware nền chạy |
 | **P4 – STM32N6** | Bản v2: Cortex-M55 + NPU + ISP + MIPI CSI-2 + H.264. Dev kit trước, PCB sau | Sau P3 |
 
@@ -32,7 +32,7 @@ Mỗi chương có ghi số giờ ước tính để bạn tự lên kế hoạc
 | F6 | **Bootloader tự viết**: cập nhật firmware qua USB (DFU hoặc CDC) và từ file trên thẻ SD. Có CRC, app lỗi thì không nhảy vào | P1, P2 | Bảng test: file hỏng, rút điện giữa chừng |
 | F7 | Hiển thị % pin và chế độ, cảnh báo khi pin yếu | P2 | So với số đo đồng hồ |
 | F8 | Không cần ST-Link với người dùng cuối (ST-Link chỉ để phát triển) | P2 | Nạp bằng USB trên máy sạch |
-| F9 | *(Mở rộng sau)* Secure boot: kiểm chữ ký firmware (ECDSA bằng phần mềm, vì H723 không có crypto [CHƯA KIỂM]), chống hạ phiên bản, RDP | Sau P2 | — |
+| F9 | *(Mở rộng sau)* Secure boot: kiểm chữ ký firmware (ECDSA bằng phần mềm; H750 có khối HASH tăng tốc SHA-256), chống hạ phiên bản, RDP | Sau P2 | — |
 | F10 | *(P3)* AE/AWB/AF tự viết, bộ lọc, nhận diện cảnh, phát hiện khuôn mặt | P3 | — |
 
 ## 4. Yêu cầu phi chức năng (NF)
@@ -52,25 +52,34 @@ Mỗi chương có ghi số giờ ước tính để bạn tự lên kế hoạc
 
 | Quyết định | Lý do | Nguồn chứng cứ cần tra |
 |---|---|---|
-| **STM32H723ZGT6** cho cả board dev và PCB | Firmware P1 chạy gần như y nguyên trên P2; 1 MB flash đủ cho bootloader + app; LQFP144 hàn tay được | DS STM32H723 (cần tải tay) |
-| **SDRAM 16-bit** (ví dụ W9825G6KH, 32 MB) | Đệm 720p (≈ 4 MB/s × 0.25 s ≈ 1 MB) + ảnh 5 MP (300–900 KB, ASSUME) + P3 AI vượt RAM trong (~564 KB [CHƯA KIỂM]) | AN4891, RM0468 (FMC), board tham chiếu ST có SDRAM |
+| **Board dev: STM32H750VBT6** (board FANKE FK STM32H750VBT6 V1.1, bạn đã có) | Chip thật trên board đã mua. 480 MHz, 1 MB RAM, JPEG codec + crypto phần cứng, nhưng **flash trong chỉ 128 KB** nên chương trình chính chạy từ flash QSPI | DS STM32H750VB, RM0433 |
+| **Chip cho PCB: chốt ở Phase 2** | H723ZG (1 MB flash, LQFP144, như kế hoạch cũ) hoặc H750ZB (giống board dev, firmware mang sang dễ). H750**VB** (LQFP100) không đủ chân cho SDRAM + DCMI + LCD 8080 | RM0468 / RM0433 |
+| **SDRAM 16-bit** (ví dụ W9825G6KH, 32 MB) | Đệm 720p (≈ 4 MB/s × 0.25 s ≈ 1 MB) + ảnh 5 MP (300–900 KB, ASSUME) + P3 AI vượt RAM trong (~564 KB [CHƯA KIỂM]) | AN4891, RM0433/RM0468 (FMC), board tham chiếu ST có SDRAM |
 | **OV5640 tự nén JPEG** | H7 chỉ DMA dữ liệu JPEG, không cần codec cứng. Preview dùng chế độ YUV/RGB độ phân giải thấp (**đổi chế độ cảm biến** giữa preview và chụp; đây là bài toán thiết kế chính của P1) | DS OV5640 |
 | **LCD 8080 qua FMC** | LCD có GRAM riêng, MCU không cần giữ framebuffer | DS ILI9341 / ST7789 |
-| **USB-C có dây** (không radio) | Đơn giản, dùng chung cho sạc, nạp FW, MSC | RM0468 (OTG) |
+| **USB-C có dây** (không radio) | Đơn giản, dùng chung cho sạc, nạp FW, MSC | RM0433 (OTG) |
 | **PCB 4 lớp** | SDRAM 100 MHz+ và DCMI cần mặt GND liền | AN về layout SDRAM của ST |
 | **Toolchain**: CubeMX + CMake + arm-none-eabi-gcc + VS Code, debug qua ST-Link | Kiểm soát được linker script, cần cho bootloader | — |
 
 ## 6. Phần cứng Phase 1
 
 ### Đã có
+- Board dev FANKE **FK STM32H750VBT6 V1.1** (chip STM32H750VBT6, LQFP100, 128 KB flash trong)
+- ST-Link V2
 - Thẻ microSD **Kingston 32 GB** (loại bán kèm Raspberry Pi; kiểm ký hiệu U1/V10 in trên thẻ)
-- ST-Link
 
-### Board dev: FANKE **FK723M1-ZGT6 V1.0** (bản "Bảng lõi", ~707k trên Shopee)
+### Board dev: cần xác nhận bằng schematic (xin shop) và bằng mắt
 
-| Có (từ ảnh) | Chưa rõ, phải hỏi shop / xem schematic |
+| Hạng mục | Vì sao quan trọng |
 |---|---|
-| STM32H723ZGT6, USB-C, FPC CAMERA, FPC LCD (SPI), khe microSD ở mặt sau, header UART (3V3/RST/TX/RX), ra chân 2 hàng, chân BAT | **SWD (PA13/PA14)** có ra chân không?; pinout FPC camera có khớp OV5640 24 chân không?; có LDO camera trên board không?; có QSPI flash không?; schematic |
+| Chân SWD (PA13/PA14) ra header nào | Debug bằng ST-Link (Ch.00 L0.3) |
+| **Nút hoặc chân BOOT0** | Vào ROM bootloader để nạp qua USB/UART (lộ trình bootloader, chặng 3) |
+| **Chip flash QSPI**: loại, dung lượng, chân nối | Trên H750, chương trình chính chạy từ đây (Ch.02 L2.7, Ch.13 §2.2) |
+| Đầu nối camera: có không, pinout 24 chân có khớp OV5640 không, có LDO cho camera không | Chọn module OV5640 đúng (BOM) |
+| Đầu nối LCD (SPI hay song song), khe microSD (SDMMC hay SPI) | Ch.07, Ch.08 |
+| Cổng USB-C nối vào khối USB nào (PA11/PA12 = OTG_FS) | Ch.12, nạp USB DFU |
+| Thạch anh HSE bao nhiêu MHz, có thạch anh 32.768 kHz không | Ch.03; USB DFU của ROM bootloader có thể cần HSE (AN2606) |
+| Mã revision chip (in trên vỏ) | Revision V chạy 480 MHz, revision Y chỉ 400 MHz (Ch.03) |
 
 ### Danh sách mua thêm
 
@@ -107,9 +116,9 @@ BOM chi tiết có giá, link mua và thứ tự mua: phụ lục cuối tài li
 
 | # | Câu hỏi | Ai/cách giải quyết | Hạn |
 |---|---|---|---|
-| O1 | SWD trên FK723M1 ở đâu? | Hỏi shop / schematic FANKE | Trước khi mua |
+| O1 | Board FK STM32H750VBT6: SWD, nút BOOT0, flash QSPI (loại, dung lượng), đầu nối camera/LCD, khe SD ở đâu? | Hỏi shop / schematic FANKE | Trước khi mua |
 | O2 | Pinout FPC camera ↔ module OV5640 | Hỏi shop, đối chiếu pinout trên schematic | Trước khi mua OV5640 |
-| O3 | Thông số H723: RAM từng vùng, có JPEG codec không, USB HS PHY, chân FMC/DCMI trên LQFP144 | Bạn tải tay **DS STM32H723** + **RM0468** từ st.com vào `datasheets/`, tôi đọc và ghi trang | Tuần 1 |
+| O3 | Thông số H750: RAM từng vùng, revision chip (400 hay 480 MHz), USB trên chân nào, chân DCMI/FMC/QUADSPI trên LQFP100 | Bạn tải **DS STM32H750VB** + **RM0433** vào `datasheets/`, đối chiếu và ghi trang | Tuần 1 |
 | O4 | Dung lượng pin thật | Gate G2 | Tuần 4 |
 | O5 | IC sạc, buck-boost, fuel gauge (mua được ở VN) | Chọn ở P2 tuần 3 từ datasheet của hãng | Tuần 3 |
 | O6 | LQFP144 có đủ chân cho DCMI + SDRAM 16-bit + LCD 8080 + SDMMC + USB + OCTOSPI + nút không | Bài tập pin map ở P2 tuần 1–2 | G1 |

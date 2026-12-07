@@ -53,7 +53,7 @@ zero shutter lag, cần buffer vòng frame full-res: Phase 2 có SDRAM).
 | A. Đổi sang JPEG full-res, snapshot, buffer cả ảnh trong RAM, rồi ghi | Ch.06 cách G | Đơn giản, an toàn | Ảnh phải vừa RAM (board dev: chất lượng thấp; PCB: SDRAM) | **Dự án (PCB)** |
 | B. JPEG full-res, **stream thẳng ra SD** theo chunk trong lúc chụp | Circular DMA + task ghi | Không cần RAM lớn | Thẻ busy 250 ms → mất dữ liệu nếu buffer không đủ | Board dev khi ảnh không vừa RAM; học giới hạn |
 | C. Chụp YUV, nén JPEG **bằng phần mềm** | Encoder JPEG viết tay / thư viện nhỏ | Toàn quyền chất lượng, xử lý ảnh trước khi nén (Phase 3) | Chậm (đo!), YUV full-res không vừa RAM → làm theo dải 16 dòng (MCU row) | **Học**, Phase 3 |
-| D. Chụp YUV, nén bằng **JPEG codec phần cứng** của H7 | Ngoại vi JPEG + MDMA | Nhanh, cho phép xử lý trước khi nén | Chỉ khi RM0468 có chương JPEG; nhiều khả năng H723 **không có**, kiểm ở L10.7 | Phase 3 |
+| D. Chụp YUV, nén bằng **JPEG codec phần cứng** của H7 | Ngoại vi JPEG + MDMA | Nhanh, cho phép xử lý trước khi nén | H750 **có** JPEG codec phần cứng (RM0433, chương JPEG): lợi thế so với H723 | Phase 3 |
 | E. Chụp **RAW Bayer** | Lưu dữ liệu cảm biến thô (+ header tự định nghĩa, hoặc DNG) | Chất lượng tối đa, tự làm ISP ở PC | File rất lớn; DNG phức tạp | Phase 3: demosaic, AWB tự viết |
 
 **Chọn:** A (đích cuối, trên PCB có SDRAM). Trên board dev làm A ở độ phân giải/chất lượng vừa RAM, và B để học.
@@ -99,7 +99,7 @@ Bước dần, mỗi bước kiểm chứng trên PC trước (viết bằng C, 
 **Bảng:** phiên bản encoder | ms/ảnh VGA | kích thước | PSNR so với ảnh gốc (tính ở PC).
 
 ### L10.7 – JPEG codec phần cứng (cách D)
-Nếu RM0468 có ngoại vi JPEG: nén frame YUV bằng phần cứng, so tốc độ với L10.6.
+Nếu RM0433 có ngoại vi JPEG: nén frame YUV bằng phần cứng, so tốc độ với L10.6.
 
 ### L10.8 – RAW (cách E)
 Cấu hình cảm biến RAW8 ở độ phân giải nhỏ, lưu `.raw` + file mô tả (rộng, cao, mẫu Bayer). Script Python demosaic
@@ -120,5 +120,5 @@ Cấu hình cảm biến RAW8 ở độ phân giải nhỏ, lưu `.raw` + file m
 ## 7. Tài liệu
 - **ITU-T T.81** (JPEG), JFIF 1.02, **CIPA DC-008** (EXIF).
 - OV5640 datasheet + Software Application Note (chế độ capture, JPEG).
-- RM0468: JPEG codec (nếu có), RTC.
+- RM0433: JPEG codec (nếu có), RTC.
 - Video: **Computerphile** `JPEG DCT`, `JPEG Huffman`; `Branch Education how digital cameras work`; `Reducible JPEG`.

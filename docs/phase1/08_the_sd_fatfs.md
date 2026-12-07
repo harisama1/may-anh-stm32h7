@@ -59,7 +59,7 @@ khác** trên thẻ → phá tính tuần tự → chậm. Đó là vì sao `f_s
 | B. SPI + DMA | DMA cho khối 512 B | Nhanh hơn A | Vẫn 1 bit | [DỰ ÁN KHÁC] |
 | C. SDMMC 1-bit, polling | Ngoại vi native, CPU đọc FIFO | Ít chân | Chậm hơn 4-bit 4 lần | Khi thiếu chân |
 | D. **SDMMC 4-bit + IDMA**, HS 50 MHz | IDMA của SDMMC tự chuyển dữ liệu | Nhanh nhất có thể với 3.3 V | Ràng buộc vùng nhớ của IDMA (Ch.02 bảng master) | **Dự án** |
-| E. SDMMC + IDMA double-buffer (linked list) | IDMA chạy liên tục qua nhiều buffer (chế độ double-buffer/linked list của IDMA: đối chiếu RM0468 phần SDMMC) | Ghi liên tục không ngắt quãng | Phức tạp | Ghi video tốc độ cao |
+| E. SDMMC + IDMA double-buffer (linked list) | IDMA chạy liên tục qua nhiều buffer (chế độ double-buffer/linked list của IDMA: đối chiếu RM0433 phần SDMMC) | Ghi liên tục không ngắt quãng | Phức tạp | Ghi video tốc độ cao |
 
 ### 3.2 Tầng lưu trữ
 
@@ -149,7 +149,7 @@ Chân card-detect (nếu khe có) qua EXTI, hoặc thử `CMD13` định kỳ. R
 ## 7. Tài liệu
 - **SD Association: Physical Layer Simplified Specification** (miễn phí): commands, timing, timeouts, speed class.
 - SD Association: *SD Memory Card Formatter* (công cụ) + tài liệu về file system specification (simplified).
-- RM0468: SDMMC (IDMA).
+- RM0433: SDMMC (IDMA).
 - UM1721 (FatFs trên STM32Cube); trang FatFs của ChaN (tài liệu API, ví dụ ghi tốc độ cao).
 - Microsoft *FAT32 File System Specification* (fatgen103).
 - Video: `How SD cards work`, `controllerstech SD card SDMMC FatFs`, `FAT32 file system explained`.

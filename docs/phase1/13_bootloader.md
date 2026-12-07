@@ -18,13 +18,27 @@
 
 ### 2.1 Boot trên H7
 - Chân **BOOT0** chọn giữa `BOOT_ADD0` (thường flash 0x0800 0000) và `BOOT_ADD1` (thường **system memory**: ROM
-  bootloader của ST). Hai địa chỉ này đặt trong option bytes (RM0468, chương Boot).
-- ROM bootloader hỗ trợ USART, USB DFU, I2C, SPI, FDCAN… tuỳ chip. Danh sách và chân cho H723 trong **AN2606**.
+  bootloader của ST). Hai địa chỉ này đặt trong option bytes (RM0433, chương Boot).
+- ROM bootloader hỗ trợ USART, USB DFU, I2C, SPI, FDCAN… tuỳ chip. Danh sách và chân cho H750 trong **AN2606**, chương 63 (STM32H74xxx/75xxx).
 
-### 2.2 Bố cục flash H723 (1 MB, 1 bank, 8 sector × 128 KB, ghi theo flash-word 256 bit có ECC)
+### 2.2 Bố cục bộ nhớ chương trình trên H750 (flash trong 128 KB + flash QSPI ngoài)
 
-![Bố cục flash 1 MB của H723: bootloader + A/B](../img/p1-bo-cuc-flash.drawio.png)
-- Sector **128 KB** là đơn vị xoá nhỏ nhất → metadata chiếm cả sector. Bố cục phải theo ranh giới sector.
+![Bố cục trên H750: bootloader chiếm cả flash trong, app và metadata nằm ở flash QSPI](../img/p1-bo-cuc-flash.drawio.png)
+- Flash trong của H750 chỉ **128 KB = đúng 1 sector**. Không chia được bootloader + 2 slot app bên trong như các chip
+  1 MB. Cách làm thường gặp, cũng là cách các board H750 dùng:
+  - **Flash trong**: chỉ chứa **bootloader** (bật clock, bật QUADSPI ở chế độ memory-mapped, kiểm tra image, nhảy sang app).
+  - **Flash QSPI ngoài** (map vào `0x9000 0000`): slot A, slot B, metadata, dữ liệu (font, icon). App chạy **thẳng từ
+    QSPI (XIP)**, hoặc được chép vào RAM rồi chạy.
+- Hệ quả quan trọng:
+  - **Cập nhật chính bootloader** nghĩa là xoá sector duy nhất của flash trong. Mất điện giữa chừng là chip không còn
+    chương trình nào, chỉ cứu được bằng ROM bootloader (BOOT0). Vì vậy bootloader nên rất ít khi cập nhật.
+  - **Không ghi được flash QSPI trong lúc đang chạy code từ chính nó** ở chế độ memory-mapped: phải thoát chế độ đó
+    trước khi ghi, nên code ghi phải nằm ở flash trong hoặc RAM.
+  - **ROM bootloader của ST chỉ nạp flash trong.** Nạp flash QSPI phải dùng "external loader" của CubeProgrammer
+    hoặc bootloader của bạn.
+  - Flash QSPI xoá theo sector nhỏ (thường 4 KB) và ghi theo page (thường 256 B), theo datasheet chip flash (ví dụ
+    W25Q64 của Winbond). Metadata đặt ở một sector 4 KB riêng.
+- Các ý dưới đây áp dụng cho **flash trong** (khi cập nhật bootloader, hoặc nếu bạn lưu dữ liệu vào flash trong):
 - Ghi theo **flash-word 32 byte** có ECC: ghi một flash-word hai lần là **không được** (ECC sai). Mọi cấu trúc metadata
   phải tính điều này.
 - **Chỉ có một bank flash** → khi đang xoá hoặc ghi, flash **không đọc được**. Nếu CPU cần đọc lệnh tiếp theo từ
@@ -77,9 +91,10 @@ Mỗi bước cập nhật phải để lại trạng thái **khôi phục đư�
 | Mã hoá (AES-CTR/GCM) | Đọc trộm firmware khi cập nhật | Khoá đối xứng trong chip (khó giữ bí mật nếu không có vùng bảo mật) |
 | **RDP level 1/2** | Đọc flash qua debugger | Option byte. **⚑ RDP 2 là vĩnh viễn, không quay lại được: KHÔNG làm trên board học** |
 | WRP | Ghi đè bootloader | Option byte theo sector |
-| Secure access mode / PCROP | Cô lập code bảo mật (kiểm trong RM0468 xem H723 có tính năng nào) | Tính năng chip |
+| Secure access mode / PCROP | Cô lập code bảo mật (kiểm trong RM0433 xem H750 có tính năng nào) | Tính năng chip |
 
-H723 **không có khối crypto phần cứng** (CRYP/HASH chỉ có ở H733/H735) → xác minh chữ ký bằng phần mềm
+H750 **có** khối CRYP và HASH phần cứng [CHƯA KIỂM: đối chiếu datasheet H750]: HASH tăng tốc SHA-256, nhưng chữ ký
+ECDSA vẫn xác minh bằng phần mềm vì H7 không có khối PKA. Thư viện phần mềm
 (micro-ecc, mbedTLS, Monocypher). Đo thời gian xác minh là một lab.
 
 ## 3. Các cách nạp firmware
@@ -100,12 +115,13 @@ Bảo mật đi theo lộ trình §2.6 sau khi phần chức năng ổn định.
 ## 4. Lab
 
 ### L13.1 – ROM bootloader (lõi)
-1. Đọc AN2606 phần H72x/73x: chân USART nào, USB nào được ROM hỗ trợ. Có trùng header UART của board không?
+1. Đọc AN2606 phần H74x/75x: chân USART nào, USB nào được ROM hỗ trợ. Có trùng header UART của board không?
 2. Nạp blink qua USART (`stm32flash` hoặc CubeProgrammer) và qua USB DFU (`dfu-util -l`, rồi nạp).
 3. Wireshark bắt quá trình DFU (dùng lại Ch.12).
 
 ### L13.2 – Bootloader tối thiểu + nhảy sang app (lõi)
-1. Hai project CMake: `bootloader` (linker script FLASH 128 KB đầu), `app` (bắt đầu 0x0802 0000).
+1. Hai project CMake: `bootloader` (linker script: toàn bộ flash trong 128 KB), `app` (linker script: flash QSPI
+   `0x9000 0000`, chạy XIP). Bootloader phải bật QUADSPI ở chế độ memory-mapped trước khi nhảy.
 2. App: chỉnh linker script + `VTOR` (kiểm `SystemInit` của Cube có ghi đè không).
 3. Bootloader nháy LED 3 lần rồi nhảy sang app theo §2.3.
 4. **Gây bẫy có chủ đích**: không tắt SysTick / không deinit USB / để DMA chạy → ghi triệu chứng.
@@ -148,7 +164,7 @@ Giả lập FAT12 ảo chỉ đọc chứa `INFO_UF2.TXT`; nhận khối UF2 qua
 ### L13.8 – [Bảo mật 1] Chữ ký số
 1. Sinh cặp khoá ECDSA P-256 (hoặc Ed25519) bằng OpenSSL trên PC. **Khoá riêng không bao giờ vào repo.**
 2. Script ký image; bootloader chứa khoá công khai, xác minh bằng micro-ecc/Monocypher.
-3. Đo thời gian xác minh ở 550 MHz vs 64 MHz.
+3. Đo thời gian xác minh ở 480 MHz vs 64 MHz; so SHA-256 bằng phần mềm với khối HASH phần cứng.
 4. Thử nạp image sửa 1 byte, image ký bằng khoá khác → phải bị từ chối.
 
 ### L13.9 – [Bảo mật 2] Anti-rollback + khoá
@@ -178,7 +194,7 @@ So với thiết kế của bạn: thiếu gì? Viết 1 trang "mô hình mối 
 
 ## 7. Tài liệu
 - **AN2606** (system memory boot), **AN3155** (USART protocol), **AN3156** (DFU protocol).
-- RM0468: Boot, Flash (ECC, option bytes, RDP, WRP), IWDG.
+- RM0433: Boot, Flash (ECC, option bytes, RDP, WRP), IWDG.
 - USB DFU 1.1 class spec; UF2 spec (Microsoft MakeCode).
 - MCUboot documentation; ST X-CUBE-SBSFU user manual + AN tích hợp [tìm số UM/AN].
 - NIST FIPS 186-5 (ECDSA), RFC 8032 (Ed25519), FIPS 180-4 (SHA-256).

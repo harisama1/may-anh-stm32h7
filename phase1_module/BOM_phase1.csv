@@ -1,7 +1,7 @@
 ﻿Nhóm,Món,Quy cách,SL,Đơn giá (VND),Thành tiền (VND),Nơi mua,Link,Dùng ở,Kiểm tra trước khi mua
 Đã có,Thẻ microSD,Kingston 32 GB (loại bán kèm Raspberry Pi),1,0,0,Đã có,,"Ch.08, 10, 11","Xem ký hiệu U1/V10 in trên thẻ, ghi vào nhật ký"
-Đã có,Mạch nạp/debug,ST-Link,1,0,0,Đã có,,Mọi chương,Kiểm board có ra chân SWD (PA13/PA14) không
-Bắt buộc,Board phát triển,"FANKE FK723M1-ZGT6 V1.0, bản ""Bảng lõi"" (không kèm LCD)",1,706967,706967,Shopee (shop JIEJUN),https://shopee.vn/B%E1%BA%A3ng-M%E1%BA%A1ch-Ph%C3%A1t-Tri%E1%BB%83n-STM32H723ZGT6-STM32-STM32H723-Core-i.972724310.25607767342,Mọi chương,"Hỏi shop: SWD ở đâu, pinout FPC camera, có flash QSPI không, xin schematic"
+Đã có,Mạch nạp/debug,ST-Link V2,1,0,0,Đã có,,Mọi chương,Kiểm board có ra chân SWD (PA13/PA14) không
+Đã có,Board phát triển,"FANKE FK STM32H750VBT6 V1.1 (chip STM32H750VBT6, LQFP100, 128 KB flash trong)",1,0,0,Đã có,,Mọi chương,"Xin shop schematic: SWD, BOOT0, flash QSPI, đầu nối camera/LCD, khe SD, thạch anh"
 Bắt buộc,Camera,"Module OV5640 bản AF (có motor lấy nét), FPC 24 chân bước 0.5 mm",1,,,Shopee,,"Ch.05, 06, 10, 11; Phase 3 AF",Pinout FPC phải khớp đầu nối CAMERA của board (đối chiếu schematic board)
 Bắt buộc,Màn hình,"LCD 2.4"" ILI9341 giao tiếp song song 8080 (8 hoặc 16 bit)",1,155000,155000,CXT,https://linhkien.cxtvn.com/3159-lcd-cam-ung-24-inch.html,"Ch.07, 02 (L2.4)",Trang CXT không ghi giao tiếp: hỏi shop xác nhận là 8080 song song. Nếu là SPI thì mua bản 8080 trên Shopee
 Bắt buộc,Logic analyzer,Logic Analyzer 8 kênh 24 MHz (dùng PulseView),1,145000,145000,CXT,https://linhkien.cxtvn.com/1416-logic-analyzer-8ch-24mhz.html,"Ch.00, 03–08, 13",Đo được tin cậy tín hiệu ≤ 4–6 MHz (Ch.00 L0.4)
@@ -22,7 +22,7 @@ Nên có,Camera dự phòng,"Module OV2640 FPC 24 chân, ống kính 68°",1,900
 Nên có,Pin RTC,Pin CR1220 3 V chân hàn,1,5000,5000,CXT,https://linhkien.cxtvn.com/4431-cr1220-pin-3v-chan-han-doc.html,Ch.03 L3.6 (giữ giờ RTC qua chân BAT),
 Tuỳ chọn,IC Schmitt,"SN74HC14N chân DIP-14 (6 cổng Schmitt), cắm thẳng breadboard",1,3700,3700,CXT,https://linhkien.cxtvn.com/6109-sn74hc14n-ic-invert-schmitt-6ch-6-in-14dip.html,Ch.04 L4.3 cách F (chống dội bằng phần cứng),"Phase 1 không hàn chip dán: dùng bản DIP. Cổng đảo, nên logic nút bị đảo, ghi chú trong code"
 Tuỳ chọn,Module thẻ SD SPI,Module đọc thẻ microSD giao tiếp SPI,1,,,Shopee,,Ch.08 L8.1 (driver SPI tự viết),Hoặc dùng khe SD trên board ở chế độ GPIO/SPI nếu được
-Tuỳ chọn,Flash ngoài,Module flash W25Q128 (hoặc W25Q64) ra chân 2.54 mm,1,,,Shopee,,Ch.02 L2.7,"Chỉ khi board không có sẵn flash. CXT chỉ bán chip SOIC-8, Phase 1 dùng module"
+Tuỳ chọn,Flash ngoài,Module flash W25Q128 (hoặc W25Q64) ra chân 2.54 mm: chỉ khi board H750 không có sẵn flash QSPI,1,,,Shopee,,Ch.02 L2.7,"Chỉ khi board không có sẵn flash. CXT chỉ bán chip SOIC-8, Phase 1 dùng module"
 Tuỳ chọn,Relay,Module 1 relay 5 V có opto cách ly,1,70000,70000,CXT,https://linhkien.cxtvn.com/13068-module-1-relay-5v-30a-voi-opto-cach-ly-gom-de.html,"Ch.08 L8.6, Ch.13 L13.4 (cắt nguồn tự động)",Có thể rút điện bằng tay thay cho relay
 Tuỳ chọn,LCD SPI,"LCD 3.2"" ILI9341 giao tiếp SPI",1,200000,200000,CXT,https://linhkien.cxtvn.com/6698-man-hinh-lcd-tft-32-inch-ili9341-giao-tiep-spi-khong-cam-ung.html,Ch.07 L7.8 (so SPI với 8080),
 Tuỳ chọn,Dây đo,Dây đo đồng hồ vạn năng đầu kim nhọn,1,17000,17000,CXT,https://linhkien.cxtvn.com/11216-day-do-dong-ho-van-nang-10a-1000v-kim-nhon.html,Ch.00 L0.2 (đo thông mạch chân LQFP 0.5 mm),

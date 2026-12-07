@@ -42,7 +42,7 @@ FMC bank 1 ở chế độ SRAM/NOR, bus 8 bit: **NE1→CS, NOE→RD, NWE→WR, 
 - **Bus 16 bit thì khác:** FMC coi mỗi ô nhớ rộng 2 byte, nên chân A0 của FMC ứng với **bit 1** của địa chỉ CPU
   (bit 0 của CPU chọn byte cao/thấp trong ô). Chân A16 khi đó ứng với bit 17, nên địa chỉ dữ liệu là
   `0x6000 0000 + (1 << 17)` = `0x6002 0000`. Đây là lỗi rất hay gặp khi đổi bus 8 → 16 bit. Kiểm lại quy tắc này trong
-  RM0468 phần FMC (address mapping).
+  RM0433 phần FMC (address mapping).
 - Trong code: định nghĩa hai con trỏ `volatile uint8_t *LCD_CMD` và `*LCD_DATA` trỏ vào hai địa chỉ trên. Câu hỏi
   cho bạn: vì sao bắt buộc phải có `volatile` ở đây (gợi ý: Ch.01b, compiler có thể gộp hai lần ghi liên tiếp)?
 - Timing: `ADDSET` (thời gian thiết lập địa chỉ), `DATAST` (độ rộng xung WR), tính theo chu kỳ HCLK của FMC.
@@ -82,7 +82,7 @@ ghi nhanh hơn tốc độ quét.
 | B. Fixed-point số nguyên | Hệ số × 2^8, dịch phải | ? |
 | C. Bảng tra (LUT) | Tính trước `1.402·V'` cho 256 giá trị V (4 bảng) | ? |
 | D. SIMD DSP của M7 | `__SMLAD`, `__USAT`, `__UQADD8` xử lý 2 pixel/lệnh | ? |
-| E. DMA2D PFC với đầu vào YCbCr (kiểm trong RM0468 phần DMA2D) | Phần cứng | ? |
+| E. DMA2D PFC với đầu vào YCbCr (kiểm trong RM0433 phần DMA2D) | Phần cứng | ? |
 | F. **Không chuyển**: cảm biến xuất thẳng RGB565 | Đẩy việc sang ISP cảm biến | 0 |
 
 **Chọn:** F cho viewfinder (rẻ nhất). A–E là bài học về tối ưu hoá; dùng lại ở Phase 3 (xử lý ảnh từ YUV).
@@ -159,7 +159,7 @@ Port LVGL lên LCD 8080, làm menu cài đặt. Đo RAM/flash dùng.
 
 ## 7. Tài liệu
 - ILI9341 datasheet (Ilitek): 8080 timing, command list, TE.
-- RM0468: FMC (SRAM/NOR), DMA2D, LTDC.
+- RM0433: FMC (SRAM/NOR), DMA2D, LTDC.
 - AN về FMC/LCD của ST (ví dụ AN2790 cho FSMC dòng F1, nguyên lý tương tự) [tìm AN mới cho H7].
 - ITU-R BT.601 (chuyển YUV↔RGB).
 - Video: `ILI9341 8080 parallel FMC STM32`, `STM32 DMA2D Chrom-ART OLT`, `YUV color space explained`.

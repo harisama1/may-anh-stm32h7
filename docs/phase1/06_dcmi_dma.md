@@ -66,7 +66,7 @@ Kiểm tra bằng analyzer rồi mới chọn.
 | E. DMA vòng nhỏ + MDMA linked-list | DMA → buffer nhỏ ở SRAM1, MDMA chuyển tiếp sang đích lớn (AXI/DTCM/SDRAM) | Vượt giới hạn NDTR, đích linh hoạt | Phức tạp | Frame lớn, đích DTCM |
 | F. DMA trực tiếp ra LCD (FMC) | Đích DMA = địa chỉ data của LCD (không tăng địa chỉ) | **Zero-copy**, không tốn RAM | Không xử lý được ảnh; LCD phải theo kịp PCLK | Viewfinder đơn giản nhất (Ch.07) |
 | G. JPEG mode + buffer lớn | DCMI JPEG, DMA normal kích thước max; độ dài thật = max − NDTR còn lại | Đúng cho ảnh/video nén | Phải đoán max size; tìm marker FFD8/FFD9 | **Chụp ảnh + video** |
-| H. PSSI | Ngoại vi "parallel synchronous slave interface" của H723 (dùng chung phần cứng với DCMI, chỉ bật được một trong hai) | Không cần sync, nhận dữ liệu song song bất kỳ | Không hiểu khái niệm frame | [DỰ ÁN KHÁC] FPGA → MCU, ADC song song |
+| H. PSSI | Ngoại vi "parallel synchronous slave interface" có trên H72x/73x; **H750 không có** | Không cần sync, nhận dữ liệu song song bất kỳ | Không hiểu khái niệm frame | [DỰ ÁN KHÁC] FPGA → MCU, ADC song song |
 | I. GPIO + timer + DMA (không dùng DCMI) | PCLK kích timer → DMA đọc GPIOx->IDR | Dùng trên MCU không có DCMI | Tốc độ thấp, nhạy jitter | [DỰ ÁN KHÁC] STM32F1/G0 + camera; hiểu bản chất DVP |
 
 **Chọn cho dự án:**
@@ -126,8 +126,8 @@ Kiểm tra toàn vẹn bằng CRC của frame test pattern.
 PCLK vào chân ETR/TI của timer, timer phát request DMA, DMA đọc `GPIOx->IDR` (8 bit thấp) vào buffer. Hạ PCLK cảm biến
 xuống mức thấp nhất. Tìm PCLK tối đa còn đúng dữ liệu. So với DCMI.
 
-### L6.9 – [DỰ ÁN KHÁC] PSSI
-Nếu có PSSI: nhận dữ liệu từ một MCU khác hoặc từ chính GPIO của board (loopback). Viết vài dòng so sánh với DCMI.
+### L6.9 – [DỰ ÁN KHÁC] PSSI (bỏ qua trên H750)
+Chỉ làm khi có chip H72x/73x (ví dụ PCB Phase 2 nếu chọn H723): nhận dữ liệu từ một MCU khác hoặc từ chính GPIO của board (loopback). Viết vài dòng so sánh với DCMI.
 
 ## 5. Nâng cao
 - **Đo độ trễ "photon tới bộ nhớ"**: từ VSYNC bắt đầu frame tới khi CPU có frame. Cần cho tính shutter lag (Ch.10).
@@ -146,6 +146,6 @@ Nếu có PSSI: nhận dữ liệu từ một MCU khác hoặc từ chính GPIO 
 
 ## 7. Tài liệu
 - **AN5020** (DCMI trên STM32): có ví dụ cấu hình, bảng băng thông, JPEG mode.
-- RM0468: DCMI, PSSI, DMA, DMAMUX, MDMA.
+- RM0433: DCMI, DMA, DMAMUX, MDMA.
 - AN4891: hiệu năng bus/DMA.
 - Video: `STM32H7 OLT DCMI`, `STM32H7 OLT DMA`, `STM32H7 OLT MDMA`, `controllerstech DCMI`.

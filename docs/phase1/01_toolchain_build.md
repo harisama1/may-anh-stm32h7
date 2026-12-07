@@ -10,7 +10,7 @@
 
 - Giải thích được mọi bước từ file `.c` tới byte nằm trong flash: preprocess → compile → assemble → link →
   convert → flash.
-- Đọc và **tự viết** được linker script và startup code cho STM32H723.
+- Đọc và **tự viết** được linker script và startup code cho STM32H750.
 - Biết khác biệt thật (kích thước, tốc độ, độ dễ đọc) giữa **HAL, LL và thanh ghi trực tiếp**, có số đo.
 - Có một project CMake + VS Code build/debug được, và CI build tự động.
 
@@ -33,13 +33,13 @@
 3. `Reset_Handler`: (tuỳ code) `SystemInit()` (FPU, VTOR) → copy `.data` → xoá `.bss` → `__libc_init_array()`
    (gọi constructor C++/`__attribute__((constructor))`) → `main()`.
 
-Trên H7, địa chỉ boot nằm trong option bytes `BOOT_ADD0`/`BOOT_ADD1` (RM0468, chương Boot), chọn bằng chân BOOT0. Đây là
+Trên H7, địa chỉ boot nằm trong option bytes `BOOT_ADD0`/`BOOT_ADD1` (RM0433, chương Boot), chọn bằng chân BOOT0. Đây là
 nền của Ch.13.
 
 ### 2.3 Linker script
 
 Hai khối chính:
-- `MEMORY { FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1024K  DTCM (rw) : ...  AXI_SRAM (rw) : ... }`
+- `MEMORY { FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K  DTCM (rw) : ...  AXI_SRAM (rw) : ... }`
 - `SECTIONS { .isr_vector : { KEEP(*(.isr_vector)) } > FLASH ... .data : { ... } > DTCM AT> FLASH ... }`
 
 `KEEP` ngăn `--gc-sections` xoá bảng vector, vì không ai "gọi" nó. `AT>` khai báo LMA. Các ký hiệu như `_sdata`,
@@ -82,7 +82,7 @@ lại mỗi frame). Làm cách C ít nhất một lần để hiểu cách A đa
 ## 4. Lab
 
 ### L1.1 – Blink theo cách A, rồi B (lõi)
-1. CubeMX: chọn STM32H723ZGTx, cấu hình clock tạm HSI, một GPIO LED (theo pin map Ch.00), UART log.
+1. CubeMX: chọn STM32H750VBTx, cấu hình clock tạm HSI, một GPIO LED (theo pin map Ch.00), UART log.
    Project Manager → Toolchain = **CMake**.
 2. Build bằng `cmake --preset Debug && cmake --build --preset Debug`. Nạp bằng `STM32_Programmer_CLI`.
 3. Debug trong VS Code: đặt breakpoint ở `main`, bước qua từng dòng, xem thanh ghi GPIO.
@@ -133,7 +133,7 @@ GitHub Actions: cài `gcc-arm-none-eabi`, build mọi target, lưu artifact `.el
 **Đạt:** badge xanh trên repo.
 
 ### L1.7 – [DỰ ÁN KHÁC] Blink + UART bằng Rust embassy
-Dùng `embassy-stm32` với feature cho H723. So sánh: kích thước binary, thời gian build, cảm giác khi viết code dùng DMA
+Dùng `embassy-stm32` với feature cho STM32H750VB. So sánh: kích thước binary, thời gian build, cảm giác khi viết code dùng DMA
 bằng `async`. Ghi nhận xét ½ trang.
 
 ## 5. Nâng cao
@@ -155,5 +155,5 @@ bằng `async`. Ghi nhận xét ½ trang.
 
 ## 7. Tài liệu
 - Arm: *Cortex-M7 Devices Generic User Guide*; GNU `ld` manual (chương Linker Scripts).
-- ST: PM0253, RM0468 (chương Boot, RCC), UM "Description of STM32H7 HAL and low-layer drivers" [tìm số UM].
+- ST: PM0253, RM0433 (chương Boot, RCC), UM "Description of STM32H7 HAL and low-layer drivers" [tìm số UM].
 - Video: Samek *Modern Embedded Systems Programming* bài về startup code và linker script; `Jacob Sorber linker script`.

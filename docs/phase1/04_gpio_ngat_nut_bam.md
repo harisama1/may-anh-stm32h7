@@ -88,7 +88,7 @@ Cài sơ đồ §3 cho 5 nút, viết **unit test trên PC** (đọc trước m�
 
 ### L4.5 – Timer cơ bản
 Dùng TIM: tạo tick 1 ms (update interrupt), PWM đèn nền LCD (Ch.07), input capture đo tần số XCLK/PCLK (Ch.05).
-Tính PSC/ARR tay cho từng việc. **Câu hỏi:** đọc RM0468 phần RCC: khi prescaler APB1 khác 1, clock vào timer bằng mấy lần clock APB1? Bit `TIMPRE` đổi điều gì?
+Tính PSC/ARR tay cho từng việc. **Câu hỏi:** đọc RM0433 phần RCC: khi prescaler APB1 khác 1, clock vào timer bằng mấy lần clock APB1? Bit `TIMPRE` đổi điều gì?
 
 ## 5. Nâng cao
 - **Wake-up** từ Stop bằng EXTI, đo thời gian thức dậy (Ch.14).
@@ -103,6 +103,6 @@ Tính PSC/ARR tay cho từng việc. **Câu hỏi:** đọc RM0468 phần RCC: k
 4. Vì sao đọc chân trong ISR EXTI ngay lập tức có thể thấy mức **ngược** với cạnh vừa kích hoạt ngắt?
 
 ## 7. Tài liệu
-- RM0468: GPIO, EXTI, NVIC (PM0253), TIM general-purpose.
-- DS STM32H723: I/O static/dynamic characteristics (pull-up, slew).
+- RM0433: GPIO, EXTI, NVIC (PM0253), TIM general-purpose.
+- DS STM32H750: I/O static/dynamic characteristics (pull-up, slew).
 - Video: Samek các bài *interrupts* + *state machines*; `Ganssle debouncing` (bài viết).

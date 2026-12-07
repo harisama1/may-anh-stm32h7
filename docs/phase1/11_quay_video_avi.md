@@ -112,7 +112,7 @@ Dùng một file MP4 từ điện thoại, script Python liệt kê box (`ftyp`,
 - **Âm thanh**: thêm stream PCM từ micro I2S/PDM (`01wb`), đồng bộ A/V. [Mở rộng v2]
 - **Timestamp phần cứng**: dùng timer ghi thời điểm VSYNC từng frame (input capture) → biết chính xác jitter.
 - **Variable frame rate** khi thiếu sáng (exposure dài hơn 33 ms).
-- **Tại sao H.264 không khả thi trên M7**: ước lượng số phép tính motion estimation cho 720p30 so với 550 MHz. Đây là
+- **Tại sao H.264 không khả thi trên M7**: ước lượng số phép tính motion estimation cho 720p30 so với 480 MHz. Đây là
   lập luận cho v2 STM32N6.
 
 ## 6. Tự kiểm tra

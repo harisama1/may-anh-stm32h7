@@ -4,12 +4,12 @@
 >
 > **Cần học trước:** Ch.01, Ch.02. · **Thời gian ước tính:** lõi 6 h · rộng thêm 8 h
 >
-> **Kết quả bàn giao:** Clock 550 MHz đã kiểm chứng, hàm xử lý lỗi (fault handler) chỉ ra dòng code gây lỗi, kênh log không làm lệch thời gian thực.
+> **Kết quả bàn giao:** Clock 480 MHz đã kiểm chứng, hàm xử lý lỗi (fault handler) chỉ ra dòng code gây lỗi, kênh log không làm lệch thời gian thực.
 
 ## 1. Mục tiêu
 
 - Tính tay được cấu hình PLL cho SYSCLK, và clock riêng (kernel clock) cho DCMI/SDMMC/USB/FMC/I2C.
-- Biết vì sao muốn chạy 550 MHz phải đổi điện áp lõi (VOS) và wait state của flash, và đúng thứ tự.
+- Biết vì sao muốn chạy 480 MHz phải đổi điện áp lõi (VOS) và wait state của flash, và đúng thứ tự.
 - Dùng được 6 kênh debug, biết kênh nào ảnh hưởng thời gian thực ít nhất.
 - Bắt được mọi loại fault, đọc thanh ghi để chỉ ra **dòng code gây lỗi**.
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | HSI | 64 MHz | RC nội, sai số ~1%, có sẵn khi reset |
 | CSI | 4 MHz | RC tiết kiệm năng lượng |
-| HSE | Thạch anh trên board (FK723M1: 25 MHz? **kiểm schematic**) | Chính xác (ppm) |
+| HSE | Thạch anh trên board (FK STM32H750VBT6: 25 MHz? **kiểm schematic**) | Chính xác (ppm) |
 | HSI48 | 48 MHz | Cho USB, hiệu chỉnh bằng CRS theo gói SOF |
 | LSE | 32.768 kHz | RTC |
 | LSI | ~32 kHz | Watchdog IWDG |
@@ -37,14 +37,15 @@ f_P = f_vco / DIVP,  f_Q = f_vco / DIVQ,  f_R = f_vco / DIVR
 H7 có 3 PLL. Mỗi PLL có 3 đầu ra P/Q/R. Ngoại vi chọn **kernel clock** từ nhiều nguồn khác nhau, độc lập với clock bus.
 Ví dụ: SDMMC chọn PLL1Q hoặc PLL2R, USB chọn HSI48 hoặc PLL3Q.
 
-**Bài tập tay (bắt buộc trước khi mở CubeMX):** với HSE = 25 MHz, tìm DIVM/DIVN/DIVP cho SYSCLK = 550 MHz; PLL1Q cho
+**Bài tập tay (bắt buộc trước khi mở CubeMX):** với HSE = 25 MHz, tìm DIVM/DIVN/DIVP cho SYSCLK = 480 MHz; PLL1Q cho
 SDMMC = 200 MHz (để chia ra 50 MHz cho thẻ); PLL3Q = 48 MHz cho USB. Kiểm tra mọi giới hạn trong datasheet (dải VCO,
-dải f_ref, max của từng bus: ở 550 MHz thì AXI/AHB tối đa 275 MHz, APB tối đa 137.5 MHz). Rồi so với CubeMX.
+dải f_ref, max của từng bus: ở 480 MHz thì AXI/AHB tối đa 240 MHz, APB tối đa 120 MHz). Rồi so với CubeMX.
 
 ### 2.3 VOS và flash latency
 
-- Tần số càng cao cần điện áp lõi càng cao. H723 ở **VOS0** mới cho phép 550 MHz, kèm điều kiện về nhiệt độ
-  (đọc bảng "General operating conditions" của datasheet).
+- Tần số càng cao cần điện áp lõi càng cao. H750 chỉ chạy **480 MHz** ở **VOS0**, và chỉ với chip
+  **revision V**; chip revision Y tối đa 400 MHz [CHƯA KIỂM: đọc mã revision in trên chip, bảng "General operating
+  conditions" của datasheet và errata].
 - Flash cần **wait state** (LATENCY) và **WRHIGHFREQ** phù hợp với tần số AXI.
 - **Thứ tự đúng khi tăng tần số:** tăng VOS → chờ VOSRDY → tăng flash latency → mới đổi clock. Khi giảm thì ngược lại.
   Sai thứ tự → hard fault ngẫu nhiên hoặc đọc flash sai.
@@ -98,9 +99,9 @@ LR cho biết dùng MSP hay PSP. Handler cần chọn đúng stack.
 ## 4. Lab
 
 ### L3.1 – Clock tay và đo bằng MCO (lõi)
-1. Tính tay cấu hình 550 MHz (bảng §2.2).
+1. Tính tay cấu hình 480 MHz (bảng §2.2).
 2. **Vấn đề:** logic analyzer 24 MS/s chỉ đo tin cậy tín hiệu ≤ 4–6 MHz (Ch.00). Bộ chia MCO tối đa chia 15,
-   nên 550 MHz / 15 ≈ 37 MHz vẫn quá nhanh. Không thể nhìn trực tiếp SYSCLK.
+   nên 480 MHz / 15 = 32 MHz vẫn quá nhanh. Không thể nhìn trực tiếp SYSCLK.
 3. **Cách đo gián tiếp (đúng nguyên lý):** cho một timer chạy từ SYSCLK tạo xung vuông **1 kHz** (tính PSC/ARR từ tần
    số bạn *tin là* SYSCLK). Đo xung đó bằng logic analyzer. Analyzer có thạch anh riêng nên là "thước đo độc lập".
    Nếu đo được đúng 1.000 kHz thì SYSCLK đúng như bạn tính. Lệch 1% nghĩa là clock lệch 1%.
@@ -112,7 +113,7 @@ LR cho biết dùng MSP hay PSP. Handler cần chọn đúng stack.
 
 ### L3.2 – Clock bằng thanh ghi, cố tình sai thứ tự
 1. Viết `clock_init()` không HAL: bật HSE, cấu hình PLL1, đổi VOS, flash latency, switch SYSCLK.
-2. Đảo thứ tự: chuyển lên 550 MHz **trước** khi tăng VOS/latency. Quan sát (có thể chạy được ở nhiệt độ phòng!).
+2. Đảo thứ tự: chuyển lên 480 MHz **trước** khi tăng VOS/latency. Quan sát (có thể chạy được ở nhiệt độ phòng!).
    Thảo luận vì sao "chạy được" không có nghĩa là đúng (margin, nhiệt độ, từng con chip).
 
 ### L3.3 – Fault handler đầy đủ (lõi)
@@ -155,20 +156,20 @@ Các bước:
 
 ## 5. Nâng cao
 - **Clock security system (CSS)**: HSE hỏng → tự chuyển HSI + ngắt NMI. Thử rút/chạm vào thạch anh (cẩn thận).
-- **Spread spectrum PLL** (giảm EMI): dùng phần phân số FRACN của PLL để điều biến tần số (RM0468 phần PLL). Liên quan Phase 2 EMC.
+- **Spread spectrum PLL** (giảm EMI): dùng phần phân số FRACN của PLL để điều biến tần số (RM0433 phần PLL). Liên quan Phase 2 EMC.
 - **Jitter của PLL** và ảnh hưởng tới XCLK camera (Ch.05).
 - **Core dump**: lưu cả stack vào flash/SD khi crash, phân tích bằng GDB trên PC.
 
 ## 6. Tự kiểm tra
-1. Bạn đổi SYSCLK từ 550 xuống 275 MHz để tiết kiệm pin. UART log ra ký tự rác. Vì sao, và ngoại vi nào khác bị theo?
+1. Bạn đổi SYSCLK từ 480 xuống 240 MHz để tiết kiệm pin. UART log ra ký tự rác. Vì sao, và ngoại vi nào khác bị theo?
    Ngoại vi nào **không** bị, nhờ kernel clock riêng?
 2. Vì sao USB không chạy được ổn định với HSI48 khi chưa bật CRS?
 3. Một BusFault báo `BFARVALID = 0` và `IMPRECISERR = 1`. PC trong stack frame có tin được không? Làm gì tiếp?
 4. Fault xảy ra trong ISR đang dùng MSP còn main dùng PSP (RTOS). Handler đọc nhầm stack thì in ra gì?
 
 ## 7. Tài liệu
-- RM0468: RCC, PWR (VOS), FLASH (latency), DBGMCU, mục Exceptions trong PM0253.
-- DS STM32H723: bảng clock limits, operating conditions.
+- RM0433: RCC, PWR (VOS), FLASH (latency), DBGMCU, mục Exceptions trong PM0253.
+- DS STM32H750: bảng clock limits, operating conditions.
 - AN2867: thiết kế mạch thạch anh (dùng ở Phase 2).
 - Video: `STM32H7 OLT RCC`, `STM32 PLL clock configuration explained`, Samek bài về exceptions/interrupts,
   `Memfault Cortex-M fault debugging` (giải thích, không phải chứng cứ).
