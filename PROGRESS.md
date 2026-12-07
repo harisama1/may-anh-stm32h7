@@ -1,0 +1,41 @@
+# Progress
+
+**Project:** Camera on STM32H7 (v2: STM32N6)  
+**Current phase:** Phase 1 — firmware on modules  
+**Current milestone:** M0 Setup & baseline (not yet created on GitHub; see PLAN.md)  
+**Active task:** none — waiting for the learner to approve PLAN.md  
+**Next step:** approve PLAN.md → agent creates labels, milestones and M0/M1 issues → placement check (R14.1)
+
+## Environment (R9.3)
+| Item | Version |
+|---|---|
+| OS | Ubuntu 26.04.1 LTS |
+| Toolchain | Arm GNU Toolchain 14.3.Rel1 (arm-none-eabi) |
+| Debug/flash | xPack OpenOCD 0.12.0-7; stm32flash (git); dfu-util 0.11; STM32CubeProgrammer — not installed |
+| IDE | VS Code + CMake Tools 1.25.10 + Cortex-Debug 1.12.1; STM32CubeMX — not installed |
+| Logic analyzer | PulseView 0.4.2 (fx2lafw) |
+| Board | FANKE FK STM32H750VBT6 V1.1 |
+| MCU | STM32H750VBT6, silicon revision **unknown** (read DBGMCU_IDCODE: rev Y = 400 MHz, rev V = 480 MHz) |
+| Key docs | RM0433 Rev 9; DS12556 (STM32H750VB) Rev 8; AN2606 Rev 71; AN3155 Rev 22; AN3156 Rev 19 |
+| Missing docs | Board schematic, STM32H750 errata, PM0253, AN4839/AN4838/AN4891, AN5020, OV5640 datasheet (see datasheets/README.md §5) |
+
+## Phases
+| Phase | Milestones | Status |
+|---|---|---|
+| 1. Firmware on modules | M0–M6 (PLAN.md) | guides written, learning not started |
+| 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | defined when Phase 1 reaches G1 | guides written (still H723) |
+| 3. Image processing & AI | later | guides written |
+| 4. v2 on STM32N6 | later | guides written |
+
+## Prerequisite map (R14.2, L5)
+Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled after the placement check.
+
+| Concept | Depends on | Status (unknown / learning / mastered) |
+|---|---|---|
+
+## Misconceptions (R5.4)
+| Date | What I thought | Correct mechanism | Source | Re-audited |
+|---|---|---|---|---|
+
+## Session notes
+- 2026-12-07: learning rules v1.2 applied to this repo (LOCAL_RULES.md L1–L10); PLAN.md proposed.
