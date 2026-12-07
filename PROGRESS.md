@@ -2,9 +2,9 @@
 
 **Project:** Camera on STM32H7 (v2: STM32N6)  
 **Current phase:** Phase 1 — firmware on modules  
-**Current milestone:** M0 Setup & baseline (not yet created on GitHub; see PLAN.md)  
-**Active task:** none — waiting for the learner to approve PLAN.md  
-**Next step:** approve PLAN.md → agent creates labels, milestones and M0/M1 issues → placement check (R14.1)
+**Current milestone:** P1-M0 Setup & baseline (https://github.com/harisama1/may-anh-stm32h7/milestone/1)  
+**Active task:** none  
+**Next step:** #1 Placement check (R14.1)
 
 ## Environment (R9.3)
 | Item | Version |
@@ -22,10 +22,10 @@
 ## Phases
 | Phase | Milestones | Status |
 |---|---|---|
-| 1. Firmware on modules | M0–M6 (PLAN.md) | guides written, learning not started |
-| 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | defined when Phase 1 reaches G1 | guides written (still H723) |
-| 3. Image processing & AI | later | guides written |
-| 4. v2 on STM32N6 | later | guides written |
+| 1. Firmware on modules | P1-M0…M6 + P1-B (PLAN.md) | guides written, learning not started |
+| 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | P2-M1…M7 + P2-B | guides written (still H723) |
+| 3. Image processing & AI | P3-M1…M5 + P3-B | guides written |
+| 4. v2 on STM32N6 | P4-M1…M6 + P4-B | guides written |
 
 ## Prerequisite map (R14.2, L5)
 Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled after the placement check.
@@ -39,3 +39,4 @@ Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled 
 
 ## Session notes
 - 2026-12-07: learning rules v1.2 applied to this repo (LOCAL_RULES.md L1–L10); PLAN.md proposed.
+- 2026-12-07: full plan created on GitHub: 29 milestones, 349 issues (#1–#349); PLAN.md regenerated as index.

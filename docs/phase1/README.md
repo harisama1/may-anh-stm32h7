@@ -13,7 +13,7 @@
 | 00 | [00_board_va_moi_truong.md](00_board_va_moi_truong.md) | Hiểu board FK STM32H750VBT6, lập pin map, dụng cụ đo, nhật ký | L0.1–L0.4 |
 | 01 | [01_toolchain_build.md](01_toolchain_build.md) | Biên dịch, liên kết, startup, linker script, HAL/LL/thanh ghi | L1.1, L1.2 |
 | 01b | [01b_ngon_ngu_c_cho_embedded.md](01b_ngon_ngu_c_cho_embedded.md) | volatile, thứ tự byte, căn lề, bẫy số nguyên, float vs fixed-point | L1b.1–L1b.3 |
-| 02 | [02_cortex_m7_bo_nho_cache_mpu.md](02_cortex_m7_bo_nho_cache_mpu.md) | Bản đồ bộ nhớ, bus matrix, cache, MPU, TCM, ai truy cập được đâu, flash ngoài QUADSPI | L2.1–L2.3 |
+| 02 | [02_cortex_m7_bo_nho_cache_mpu.md](02_cortex_m7_bo_nho_cache_mpu.md) | Bản đồ bộ nhớ, bus matrix, cache, MPU, TCM, ai truy cập được đâu, flash ngoài QUADSPI | L2.1–L2.3, L2.7 |
 | 03 | [03_clock_debug_fault.md](03_clock_debug_fault.md) | Cây clock, khởi động, các kênh debug, phân tích HardFault, đồng hồ RTC | L3.1, L3.3, L3.6 |
 | 04 | [04_gpio_ngat_nut_bam.md](04_gpio_ngat_nut_bam.md) | GPIO, EXTI, timer, 7 cách chống dội phím, sự kiện nút | L4.1, L4.3 |
 | 05 | [05_cam_bien_ov5640_sccb.md](05_cam_bien_ov5640_sccb.md) | Cảm biến ảnh, nguồn & XCLK, SCCB/I2C 5 cách, test pattern | L5.1, L5.2, L5.4, L5.5 |
