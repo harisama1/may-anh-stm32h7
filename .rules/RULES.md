@@ -120,7 +120,10 @@ another angle. Do not repeat the same explanation louder.
   - Good: "A process opens a file, calls `fork()`, and the child reads 100
     bytes. Where is the parent's next read, and which kernel structure
     explains it?"
-- **R5.2** Ask **one question at a time**, then wait for the answer. Then:
+- **R5.2** Ask **one question at a time**, and each question tests **one
+  idea** only, with no sub-parts. Grade briefly: correct, partly correct or
+  wrong, plus 1–2 sentences on the mechanism and the page. Bring in nothing
+  from outside the unit. Then wait for the answer and:
   1. Grade it: correct, partially correct or wrong.
   2. Explain the correct mechanism and cite the source.
   3. Ask a follow-up question that targets the gap the learner showed.
@@ -351,6 +354,21 @@ Project
   always reading units (R14.6). If the agent writes a lesson document, it
   keeps it to one concept and one reading unit.
 
+- **R14.10** **Near goal first.** Every session serves one near goal that the
+  learner names, for example "blink the LED with my own startup code". Teach
+  only what that goal needs, just before it is needed. A concept that does
+  not serve the near goal goes on a "later" list.
+- **R14.11** **Declare what you know.** The learner may declare whole groups
+  as known (for example "basic electronics", "C with pointers and structs").
+  The agent confirms each group with **one** scenario question. If the answer
+  is right, the group's reading units are closed as known. Prior projects in
+  memory count as evidence, so the agent must not reteach what the learner
+  has already used.
+- **R14.12** **Stay on target.** The agent ends each teaching reply with one
+  line: "Serves: <near goal>". If the learner writes **"lạc đề"** (off
+  topic), the agent stops, restates the near goal in one line and returns to
+  it.
+
 ---
 
 ## Changelog
@@ -371,3 +389,8 @@ Project
   vendor pages), R14.7 (scenario questions and a small task after reading),
   R14.8 (no skipped prerequisites, foundation milestone per project) and R14.9
   (long guides are reference only). R7.1 now points to reading units.
+- 2026-12-10: v1.4. The learner found the lessons still wandering. R5.2 now
+  asks one idea per question and grades briefly with no outside material.
+  Added R14.10 (near goal first, just-in-time), R14.11 (declare known groups
+  and confirm each with one question) and R14.12 (a "Serves:" line, and the
+  keyword "lạc đề").
