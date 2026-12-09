@@ -369,6 +369,25 @@ Project
   topic), the agent stops, restates the near goal in one line and returns to
   it.
 
+- **R14.13** **Starting blank: backward map.** Use this when the learner has
+  no knowledge of an area and no idea where to start.
+  1. The learner states the **task** they want to do, not a topic. For
+     example: "I want to flash code over USB and know nothing about USB."
+  2. The agent writes a **backward map** from that task down to things the
+     learner already knows. It has 5–8 steps, and each step gets one sentence
+     for what it is and one sentence for why it is needed. Someone who knows
+     nothing must be able to read it.
+  3. The learner points at the **first step they do not understand**. That
+     step is the starting point. There is no quiz.
+  4. If the learner is completely blank on that step, the first unit is a
+     short **orientation**, about 10 minutes: an intro chapter or a video for
+     the overall picture. Normal reading units (R14.6) follow.
+  5. The learner steers with three phrases:
+     - "không hiểu từ X": go down one level and teach X first.
+     - "hiểu rồi": ask one one-idea question (R5.2), then move on.
+     - "lạc đề": apply R14.12.
+  6. Every 3 steps, the agent shows the map again with progress marked.
+
 ---
 
 ## Changelog
@@ -394,3 +413,7 @@ Project
   Added R14.10 (near goal first, just-in-time), R14.11 (declare known groups
   and confirm each with one question) and R14.12 (a "Serves:" line, and the
   keyword "lạc đề").
+- 2026-12-10: v1.5. Added R14.13 (starting blank: backward map from the task,
+  the learner picks the first step they do not understand, an orientation
+  unit, three steering phrases, and the map re-shown every 3 steps). Approved
+  by the learner.
