@@ -348,7 +348,22 @@
   "[build] P4 L7.3 – Thiết kế theo quy trình Phase 2 (lõi)": 346,
   "[build] P4 L7.4 – Bring-up BGA (lõi)": 347,
   "[build] P4 Capstone Phase 4: camera v2 on STM32N6 (Ch.08)": 348,
-  "[build] P4 Final project report": 349
+  "[build] P4 Final project report": 349,
+  "[read] P1 F1 – Voltage, current, resistance and Ohm's law": 350,
+  "[read] P1 F2 – Diodes and LEDs; LED wired active-high vs active-low": 351,
+  "[read] P1 F3 – Digital logic levels, pull-up and pull-down resistors, buttons": 352,
+  "[read] P1 F4 – Reading a schematic; continuity test with a multimeter": 353,
+  "[read] P1 F5 – Binary, hexadecimal, bits, bytes and 32-bit words": 354,
+  "[read] P1 F6 – C data types and fixed-width integers (uint8_t, uint32_t)": 355,
+  "[read] P1 F7 – Bitwise operators; set, clear, toggle and read a bit field": 356,
+  "[read] P1 F8 – Pointers and addresses": 357,
+  "[read] P1 F9 – Structs and pointers to structs (how CMSIS GPIOA->ODR works)": 358,
+  "[read] P1 F10 – volatile and compiler optimisation": 359,
+  "[read] P1 F11 – What a microcontroller is; memory map; memory-mapped registers": 360,
+  "[read] P1 F12 – GPIO: input/output modes and the MODER, ODR, BSRR registers": 361,
+  "[read] P1 F13 – From source to running program: compile, link, .elf and .bin, linker script": 362,
+  "[read] P1 F14 – Clocks: internal RC, crystal, PLL; why a peripheral needs its clock enabled": 363,
+  "[read] P1 F15 – UART: asynchronous serial, baud rate, 8N1, TX/RX crossing": 364
  },
  "milestones": {
   "P1-M0 Setup & baseline": 1,
@@ -379,6 +394,7 @@
   "P4-M4 NPU & TrustZone secure boot (Ch.05–06)": 26,
   "P4-M5 N6 PCB (Ch.07)": 27,
   "P4-M6 Capstone v2 & final report (Ch.08)": 28,
-  "P4-B Breadth path (all non-core labs)": 29
+  "P4-B Breadth path (all non-core labs)": 29,
+  "P1-F Foundations from zero": 30
  }
 }

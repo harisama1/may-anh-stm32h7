@@ -45,7 +45,12 @@
   {
    "key": "M0",
    "title": "P1-M0 Setup & baseline",
-   "description": "Placement check, environment, missing documents, verify [CHƯA KIỂM], buy parts."
+   "description": "Environment, missing documents, verify [CHƯA KIỂM], buy parts. (Placement check #1 retired by RULES v1.3.)"
+  },
+  {
+   "key": "F",
+   "title": "P1-F Foundations from zero",
+   "description": "Reading units for absolute basics (RULES.md R14.5–R14.9): electronics, numbers, C, MCU model, GPIO, build, clocks, UART. Each unit: one concept, ≤30 min, beginner source then vendor pages, then scenario questions and a small task. Required before P1-M1."
   },
   {
    "key": "M1",
@@ -189,15 +194,6 @@
   }
  ],
  "issues": [
-  {
-   "title": "[study] P1 Placement check (R14.1)",
-   "labels": [
-    "phase:1-modules",
-    "type:study"
-   ],
-   "milestone": "P1-M0 Setup & baseline",
-   "body": "10 mechanism-scenario questions across C, MCU basics and electronics, asked one at a time. Results fill the concept table in PROGRESS.md and decide where lessons start.\n\n## Stage checklist (RULES.md R8.2)\n- [ ] Requirement: what must be understood (sections 1–3 of the chapter)\n- [ ] Learn: definitions with exact sources from `datasheets/` (R3, R4, R13)\n- [ ] New terms added to the glossary (L4)\n- [ ] Audit: the chapter's self-check questions answered in the logbook and graded (R5)\n- [ ] Misconceptions recorded in PROGRESS.md (R5.4)\n"
-  },
   {
    "title": "[build] P1 Complete the environment table (R9.3)",
    "labels": [
@@ -3624,6 +3620,141 @@
    ],
    "milestone": "P4-M6 Capstone v2 & final report (Ch.08)",
    "body": "Write the Phase 4 / whole-project report per docs/bao_cao/.\n\n## Stage checklist (RULES.md R8.3)\n- [ ] Requirement + pass criteria agreed\n- [ ] Analysis: approaches listed with sources (R7.2)\n- [ ] Decision recorded (short ADR in a comment)\n- [ ] Pre-impl audit passed (R5.3)\n- [ ] Implemented by learner on branch `task/<issue#>-<slug>` (R2.1)\n- [ ] Review comments resolved (R6)\n- [ ] Unit test evidence in `phase1_module/nhat_ky/` or PR (L6)\n- [ ] System test evidence meets pass criteria\n- [ ] Final review approved\n- [ ] Merged by learner, PROGRESS.md updated\n"
+  },
+  {
+   "title": "[read] P1 F1 – Voltage, current, resistance and Ohm's law",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nVoltage, current, resistance and Ohm's law\n\n## Why now\nEvery LED, pull-up and level on the board is sized with Ohm's law. Needed to read the schematic in Ch.00 and B0.\n\n## Read\n1. Beginner source: All About Circuits textbook (free, allaboutcircuits.com/textbook), Vol. I DC, chapter *Ohm's Law* (first three sections) [MEMORY: chapter number]\n2. Vendor or standard source: DS12556 Rev 8, Table 48 *I/O static characteristics*, p.126–127: find the pull-up resistance (R_PU) and compute the current it draws at 3.3 V\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why does the same 3.3 V give different currents through different resistors?\n- What limits the current if a pin is shorted straight to GND?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Measure one resistor with the multimeter, predict the current at 3.3 V, then measure it. Pass: measured within 5 % of prediction.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF2, F3\n"
+  },
+  {
+   "title": "[read] P1 F2 – Diodes and LEDs; LED wired active-high vs active-low",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nDiodes and LEDs; LED wired active-high vs active-low\n\n## Why now\nB0 blinks an LED. You must know whether the board LED lights when the pin is 1 or 0, and why a series resistor is there.\n\n## Read\n1. Beginner source: All About Circuits textbook (free, allaboutcircuits.com/textbook), Vol. III Semiconductors, chapter *Diodes and Rectifiers*, sections on the diode and the LED [MEMORY: chapter number]\n2. Vendor or standard source: DS12556 Rev 8, output voltage characteristics tables, p.129–130: V_OL / V_OH at a given output current\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- An LED has its anode at 3V3 through 1 kΩ and its cathode at a pin. Which pin level lights it?\n- Why can't the LED be wired without the resistor?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Compute the series resistor for a red LED at 3.3 V and about 5 mA from the LED forward voltage. Pass: value and power written in the logbook with the formula.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF4, B0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F3 – Digital logic levels, pull-up and pull-down resistors, buttons",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nDigital logic levels, pull-up and pull-down resistors, buttons\n\n## Why now\nBOOT0, NRST and buttons all rely on pull resistors. Needed for the BOOT0 questions in B0–B2.\n\n## Read\n1. Beginner source: All About Circuits textbook (free, allaboutcircuits.com/textbook), Vol. IV Digital, chapter *Logic Gates*, sections on digital signals and logic levels [MEMORY: chapter number]\n2. Vendor or standard source: DS12556 Rev 8, Table 48 *I/O static characteristics*, p.126–127: V_IL, V_IH, R_PU, R_PD\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- A pin is left unconnected and set as input without pull. What does it read, and why?\n- A button pulls a pin to GND and there is a 10 kΩ pull-up. What does the pin read when the button is open and when it is pressed?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: From Table 48, write V_IL max and V_IH min at VDD = 3.3 V, and say which of 0.5 V, 1.6 V and 2.8 V are a guaranteed 0, a guaranteed 1, or undefined.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF4, B1 (#148)\n"
+  },
+  {
+   "title": "[read] P1 F4 – Reading a schematic; continuity test with a multimeter",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nReading a schematic; continuity test with a multimeter\n\n## Why now\nCh.00 and B0 start by finding the LED, UART, BOOT0 and crystal on the board schematic, or by probing when there is none.\n\n## Read\n1. Beginner source: SparkFun tutorial *How to Read a Schematic* (beginner introduction only, R4.3) and the multimeter's own user manual, continuity mode section\n2. Vendor or standard source: DS12556 Rev 8, LQFP100 pinout figure, p.53: find pin numbers of PA9, PA10, PA13, PA14, BOOT0, NRST\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Two wires on a schematic carry the same net label but are drawn far apart. Are they connected?\n- Why must the board be unpowered during a continuity test?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Locate pin 1 on the chip and find which pin number the board LED connects to (schematic or probing). Pass: pin name and the method recorded in nhat_ky/.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nCh.00 (#6), L0.2 (#8), B0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F5 – Binary, hexadecimal, bits, bytes and 32-bit words",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nBinary, hexadecimal, bits, bytes and 32-bit words\n\n## Why now\nEvery register, address and datasheet table uses hex and bit positions.\n\n## Read\n1. Beginner source: All About Circuits textbook (free, allaboutcircuits.com/textbook), Vol. IV Digital, chapter *Numeration Systems* [MEMORY: chapter number]\n2. Vendor or standard source: RM0433 Rev 9, §1.2 *List of abbreviations for registers*, p.101: rw, r, w, rc_w1 and friends\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- What is bit 5 of 0x0000_0020? Of 0x0000_0040?\n- A 32-bit register reads 0xABFF_FFFF. What are bits 31–28 in binary?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Convert 0x08000000, 0x1FF09800 and 0x24000000 to binary by hand and say which bits are set. Pass: check with python3 -c 'print(bin(...))'.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF7, B1 (#148)\n"
+  },
+  {
+   "title": "[read] P1 F6 – C data types and fixed-width integers (uint8_t, uint32_t)",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nC data types and fixed-width integers (uint8_t, uint32_t)\n\n## Why now\nRegisters are exactly 32 bits. Plain int has no fixed size, so embedded code uses stdint types.\n\n## Read\n1. Beginner source: K. N. King, *C Programming: A Modern Approach*, 2nd ed., ch.7 *Basic Types* and §27.1 *<stdint.h>* [MEMORY: section number]\n2. Vendor or standard source: ISO/IEC 9899:2011 draft N1570 (free at open-std.org), §7.20 *Integer types <stdint.h>* (first two pages)\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- What happens when a uint8_t holding 250 has 10 added?\n- Why is int risky for a register value on different compilers?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: On the PC, print sizeof of char, short, int, long, long long and the stdint types, then cross-compile the same file with arm-none-eabi-gcc -S and compare. Pass: table in nhat_ky/.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF7, Ch.01b (#19)\n"
+  },
+  {
+   "title": "[read] P1 F7 – Bitwise operators; set, clear, toggle and read a bit field",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nBitwise operators; set, clear, toggle and read a bit field\n\n## Why now\nConfiguring GPIO and UART means changing a few bits of a register without touching the others.\n\n## Read\n1. Beginner source: K. N. King, *C Programming: A Modern Approach*, 2nd ed., §20.1 *Bitwise Operators* [MEMORY: section number]\n2. Vendor or standard source: ISO/IEC 9899:2011 draft N1570 (free at open-std.org), §6.5.7 (shift) and §6.5.10–6.5.12 (&, ^, |); RM0433 Rev 9, §11.4.1 GPIOx_MODER, p.541: 2 bits per pin\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why does `reg = 1 << 5` break other pins while `reg |= 1 << 5` does not?\n- How do you clear a 2-bit field for pin n and then write 01 into it?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: On the PC, write functions set_field(reg, pos, width, value) and get_field(...) and test them with MODER-like values. Pass: your own tests pass, including pin 15 (top bits).\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nB0 (#147), B1 (#148)\n"
+  },
+  {
+   "title": "[read] P1 F8 – Pointers and addresses",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nPointers and addresses\n\n## Why now\nA register is accessed by turning its address into a pointer. Without pointers, register access is magic.\n\n## Read\n1. Beginner source: K. N. King, *C Programming: A Modern Approach*, 2nd ed., ch.11 *Pointers*\n2. Vendor or standard source: ISO/IEC 9899:2011 draft N1570 (free at open-std.org), §6.5.3.2 *Address and indirection operators*\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- `uint32_t *p = (uint32_t *)0x40020000; *p = 1;` — what happens on the bus?\n- What is the difference between p + 1 when p is uint8_t * and when it is uint32_t *?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: On the PC, print the addresses of a local, a global and a malloc'd variable and explain the gaps. Pass: explanation in nhat_ky/.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF9, F10\n"
+  },
+  {
+   "title": "[read] P1 F9 – Structs and pointers to structs (how CMSIS GPIOA->ODR works)",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nStructs and pointers to structs (how CMSIS GPIOA->ODR works)\n\n## Why now\nCMSIS headers map each peripheral's registers onto a struct placed at the peripheral's base address.\n\n## Read\n1. Beginner source: K. N. King, *C Programming: A Modern Approach*, 2nd ed., ch.16 *Structures, Unions, and Enumerations*, §16.1–16.2\n2. Vendor or standard source: RM0433 Rev 9, §11.4.11 *GPIO register map*, p.547–548: compare register offsets with the order of fields in GPIO_TypeDef in the CMSIS header stm32h750xx.h\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why must the struct fields be in exactly the same order as the register offsets?\n- What would one extra uint16_t field in the middle do?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Using offsetof(), print the offset of each GPIO_TypeDef field and compare with p.547. Pass: all offsets match.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nB0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F10 – volatile and compiler optimisation",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nvolatile and compiler optimisation\n\n## Why now\nA flag set in an interrupt and polled in main, or a status register polled in a loop, silently fails at -O2 without volatile.\n\n## Read\n1. Beginner source: K. N. King, *C Programming: A Modern Approach*, 2nd ed., §20.3 *Other Low-Level Techniques*, the part on volatile [MEMORY: section number]\n2. Vendor or standard source: ISO/IEC 9899:2011 draft N1570 (free at open-std.org), §5.1.2.3 *Program execution* (what the compiler may remove) and §6.7.3 *Type qualifiers*\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why may the compiler read a non-volatile global only once before a loop?\n- Does volatile make a read-modify-write atomic?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Write a polling loop on a global flag, compile with -O0 and -O2 using arm-none-eabi-gcc -S, and compare the assembly with and without volatile. Pass: the loop body difference explained in nhat_ky/.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nCh.01b (#19), B0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F11 – What a microcontroller is; memory map; memory-mapped registers",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nWhat a microcontroller is; memory map; memory-mapped registers\n\n## Why now\nEverything in Phase 1 is reading and writing addresses. This is the model behind all register work.\n\n## Read\n1. Beginner source: Joseph Yiu, *The Definitive Guide to Arm Cortex-M3 and Cortex-M4 Processors*, ch.1 (introduction) [MEMORY: chapter title]; or the Interrupt blog (Memfault) post *From Zero to main(): Bare metal C*\n2. Vendor or standard source: RM0433 Rev 9, §2.3 *Memory organization*, p.129–130 (memory map figure and register boundary addresses)\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Writing to 0x5802_0014 lights an LED. Is that a memory write or an I/O instruction on Cortex-M?\n- Why does the same CPU instruction reach flash, RAM or a GPIO depending only on the address?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: From p.130, list the base addresses of GPIOA, USART1, RCC and FLASH and the address ranges of flash and AXI SRAM. Pass: cross-check one with OpenOCD `mdw`.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF12, Ch.02 (#26), B1 (#148)\n"
+  },
+  {
+   "title": "[read] P1 F12 – GPIO: input/output modes and the MODER, ODR, BSRR registers",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nGPIO: input/output modes and the MODER, ODR, BSRR registers\n\n## Why now\nThe first hardware you drive in B0 is one GPIO pin.\n\n## Read\n1. Beginner source: Interrupt blog or Yiu, chapter on a first bare-metal program (any GPIO blink walkthrough from a vendor or textbook)\n2. Vendor or standard source: RM0433 Rev 9, §11.3 *GPIO functional description*, p.531 onward (first pages), and §11.4 *GPIO registers*, p.541\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why can BSRR change one pin safely while read-modify-write on ODR can lose an update?\n- Why does port A reset to 0xABFF_FFFF instead of all analog?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Write on paper the register writes needed to make your LED pin an output and turn it on. Pass: reviewed against p.541 before you code B0.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nB0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F13 – From source to running program: compile, link, .elf and .bin, linker script",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nFrom source to running program: compile, link, .elf and .bin, linker script\n\n## Why now\nB0 and every bootloader step need to know where code and data end up in memory.\n\n## Read\n1. Beginner source: Interrupt blog (Memfault), *From Zero to main(): Bare metal C* and *How to write linker scripts for firmware*\n2. Vendor or standard source: GNU ld manual (sourceware.org), §3.1 *Basic Linker Script Concepts* and §3.6 *SECTIONS Command* (first part)\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why does an initialised global need space in both flash and RAM?\n- What does the .bin lose compared with the .elf?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Compile a tiny C file to .o, run arm-none-eabi-objdump -h and arm-none-eabi-nm on it, and identify .text, .data and .bss. Pass: table in nhat_ky/.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nCh.01 (#11), B0 (#147)\n"
+  },
+  {
+   "title": "[read] P1 F14 – Clocks: internal RC, crystal, PLL; why a peripheral needs its clock enabled",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nClocks: internal RC, crystal, PLL; why a peripheral needs its clock enabled\n\n## Why now\nNothing in a peripheral works until its clock is on, and the UART baud rate depends on the clock frequency.\n\n## Read\n1. Beginner source: ST AN2867 *Oscillator design guide for STM8 and STM32*, introduction and oscillator basics (download from st.com) [MEMORY: section numbers]\n2. Vendor or standard source: RM0433 Rev 9, §8.5 *RCC clock block functional description*, p.337–339, and §8.5.2 *Oscillators description*, p.339–341\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Why does the chip start on HSI instead of the crystal?\n- You write to a GPIO register but the pin never changes. Which register did you probably forget, and why?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: From the RCC chapter, find which enable register and bit turns on GPIOA and USART1. Pass: names and bit numbers written down with the page.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nF15, B0 (#147), Ch.03 (#34)\n"
+  },
+  {
+   "title": "[read] P1 F15 – UART: asynchronous serial, baud rate, 8N1, TX/RX crossing",
+   "labels": [
+    "phase:1-modules",
+    "type:read"
+   ],
+   "milestone": "P1-F Foundations from zero",
+   "body": "Reading unit (RULES.md R14.6). One concept, about 30 minutes. Read first, ask afterwards.\n\n## Concept\nUART: asynchronous serial, baud rate, 8N1, TX/RX crossing\n\n## Why now\nB0 prints over USART1, and B2 talks to the ROM bootloader on the same pins.\n\n## Read\n1. Beginner source: Analog Devices, *Analog Dialogue*: *UART: A Hardware Communication Protocol*\n2. Vendor or standard source: RM0433 Rev 9, §48.5 *USART functional description*, p.2019 onward (character description and baud rate generation); DS12556 Rev 8 Port A alternate function table, p.72 (PA9/PA10)\n\nBook PDFs are not committed (R12). Pages tagged [MEMORY] are checked by the agent once the source is in `datasheets/`.\n\n## Guiding questions (not graded)\n- Sender at 115200 baud, receiver at 9600. What does the receiver see, and why?\n- Why must GND be shared between the board and the USB-UART module?\n\n## Done when (R14.7)\n- [ ] Read both sources and asked questions\n- [ ] 2–3 scenario questions answered, one at a time, and graded\n- [ ] Small task: Compute USART_BRR for 115200 baud from a 64 MHz kernel clock, and the baud error. Pass: matches your reading of the baud rate section.\n- [ ] New terms added to `docs/phase1/thuat_ngu.md`\n\n## Unlocks\nB0 (#147), B2 (#149)\n"
   }
  ]
 }

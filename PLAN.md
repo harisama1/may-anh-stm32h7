@@ -7,7 +7,7 @@ Created on GitHub on 2026-12-07 from the chapter files by `tools/gen_plan.py` + 
 - One **study** ticket per chapter, one **build** ticket per lab, plus setup, capstone and report tickets.
 - `path:core` labs open the gates; `path:breadth` labs sit in each phase's Breadth milestone and can be done
   any time after the chapter's study ticket.
-Totals: 29 milestones, 349 issues.
+Totals: 30 milestones, 363 issues.
 
 - Phase order: Phase 2 starts once Phase 1 reaches G1/G2 data (see docs/phase2/README.md).
 
@@ -15,15 +15,36 @@ Totals: 29 milestones, 349 issues.
 
 ### [P1-M0 Setup & baseline](https://github.com/harisama1/may-anh-stm32h7/milestone/1)
 
-Placement check, environment, missing documents, verify [CHƯA KIỂM], buy parts.
+Environment, missing documents, verify [CHƯA KIỂM], buy parts. (Placement check #1 retired by RULES v1.3.)
 
 | # | Type | Task |
 |---|---|---|
-| [#1](https://github.com/harisama1/may-anh-stm32h7/issues/1) | study | P1 Placement check (R14.1) |
 | [#2](https://github.com/harisama1/may-anh-stm32h7/issues/2) | build | P1 Complete the environment table (R9.3) |
 | [#3](https://github.com/harisama1/may-anh-stm32h7/issues/3) | study | P1 Collect missing documents into datasheets/ |
 | [#4](https://github.com/harisama1/may-anh-stm32h7/issues/4) | build | P1 Verify remaining [CHƯA KIỂM] facts in Phase 1 (L3) |
 | [#5](https://github.com/harisama1/may-anh-stm32h7/issues/5) | build | P1 Buy and check Phase 1 parts (BOM) |
+
+### [P1-F Foundations from zero](https://github.com/harisama1/may-anh-stm32h7/milestone/30)
+
+Reading units for absolute basics (RULES.md R14.5–R14.9): electronics, numbers, C, MCU model, GPIO, build, clocks, UART. Each unit: one concept, ≤30 min, beginner source then vendor pages, then scenario questions and a small task. Required before P1-M1.
+
+| # | Type | Task |
+|---|---|---|
+| [#350](https://github.com/harisama1/may-anh-stm32h7/issues/350) | read | P1 F1 – Voltage, current, resistance and Ohm's law |
+| [#351](https://github.com/harisama1/may-anh-stm32h7/issues/351) | read | P1 F2 – Diodes and LEDs; LED wired active-high vs active-low |
+| [#352](https://github.com/harisama1/may-anh-stm32h7/issues/352) | read | P1 F3 – Digital logic levels, pull-up and pull-down resistors, buttons |
+| [#353](https://github.com/harisama1/may-anh-stm32h7/issues/353) | read | P1 F4 – Reading a schematic; continuity test with a multimeter |
+| [#354](https://github.com/harisama1/may-anh-stm32h7/issues/354) | read | P1 F5 – Binary, hexadecimal, bits, bytes and 32-bit words |
+| [#355](https://github.com/harisama1/may-anh-stm32h7/issues/355) | read | P1 F6 – C data types and fixed-width integers (uint8_t, uint32_t) |
+| [#356](https://github.com/harisama1/may-anh-stm32h7/issues/356) | read | P1 F7 – Bitwise operators; set, clear, toggle and read a bit field |
+| [#357](https://github.com/harisama1/may-anh-stm32h7/issues/357) | read | P1 F8 – Pointers and addresses |
+| [#358](https://github.com/harisama1/may-anh-stm32h7/issues/358) | read | P1 F9 – Structs and pointers to structs (how CMSIS GPIOA->ODR works) |
+| [#359](https://github.com/harisama1/may-anh-stm32h7/issues/359) | read | P1 F10 – volatile and compiler optimisation |
+| [#360](https://github.com/harisama1/may-anh-stm32h7/issues/360) | read | P1 F11 – What a microcontroller is; memory map; memory-mapped registers |
+| [#361](https://github.com/harisama1/may-anh-stm32h7/issues/361) | read | P1 F12 – GPIO: input/output modes and the MODER, ODR, BSRR registers |
+| [#362](https://github.com/harisama1/may-anh-stm32h7/issues/362) | read | P1 F13 – From source to running program: compile, link, .elf and .bin, linker script |
+| [#363](https://github.com/harisama1/may-anh-stm32h7/issues/363) | read | P1 F14 – Clocks: internal RC, crystal, PLL; why a peripheral needs its clock enabled |
+| [#364](https://github.com/harisama1/may-anh-stm32h7/issues/364) | read | P1 F15 – UART: asynchronous serial, baud rate, 8N1, TX/RX crossing |
 
 ### [P1-M1 Foundations (Ch.00–03, bootloader B0–B3)](https://github.com/harisama1/may-anh-stm32h7/milestone/2)
 

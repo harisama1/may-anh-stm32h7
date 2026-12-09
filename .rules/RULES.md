@@ -159,7 +159,8 @@ another angle. Do not repeat the same explanation louder.
 - **R7.1** When the learner asks to learn X, answer in this order:
   1. Prerequisites, and where to start.
   2. **Documents first.** Name each document, the chapter or section, and the
-     pages, in reading order, and say how to get it.
+     pages, in reading order, and say how to get it. Split the reading into
+     reading units (R14.6): beginner source first, then the vendor section.
   3. **Videos** only for the hard parts: verified link, or channel plus search
      terms, and what to watch for.
   4. Hands-on steps the learner does, each with the expected result and
@@ -300,9 +301,10 @@ Project
 
 ## R14. Starting from zero
 
-- **R14.1** **Placement check.** Before the first lesson of a new topic, ask
-  5–10 mechanism-scenario questions (R5.1). Never assume prior knowledge. The
-  results decide where the lessons start.
+- **R14.1** [RETIRED 2026-12-10] ~~**Placement check.** Before the first lesson
+  of a new topic, ask 5–10 mechanism-scenario questions (R5.1).~~ Replaced by
+  R14.5: a quiz on material the learner has never read only measures "not
+  known yet" and discourages the learner.
 - **R14.2** **Prerequisite map.** Draw a dependency tree of the topic's
   concepts in draw.io (R10), saved as `docs/prereq-map.drawio.png`. Start
   teaching at the lowest concept the learner has not mastered. Track each
@@ -314,6 +316,40 @@ Project
   time it is used, following R3, and add it to the `Glossary` in
   `PROGRESS.md`. Never rely on a concept that has not been taught yet. If one
   is needed, teach it first or say plainly that it comes later.
+- **R14.5** **Assume zero, no entry quiz.** Start every new topic at the lowest
+  concept of its prerequisite map (R14.2). Never ask scenario questions about
+  material the learner has not read yet. The learner may say "I already know
+  X". The agent then asks one scenario question about X (R5.1). A correct
+  answer marks X as mastered and the learner skips it.
+- **R14.6** **Reading unit.** Teaching happens through reading units. The
+  learner reads first and asks afterwards. Each unit covers **one concept**
+  and takes **at most 30 minutes** (about 5–10 pages). A unit gives, in order:
+  1. Why this concept is needed now, in 2–3 sentences, naming the task that
+     uses it.
+  2. A **beginner source** section to read first: a book chapter or an
+     introductory article (R14.3).
+  3. The matching **vendor or standard section** (R4.2) with exact pages. This
+     part is short and goes with the beginner source, not instead of it.
+  4. 2–3 guiding questions to keep in mind while reading. These are not graded.
+  5. A video only if the concept is hard to picture (R7.1).
+  The agent does not lecture before the learner has read. It answers the
+  learner's questions afterwards, following R3.
+- **R14.7** **Check after reading.** When the learner has read the unit and
+  asked their questions, the agent asks 2–3 mechanism-scenario questions about
+  that unit only, one at a time (R5.2). Then the learner does one small
+  hands-on task with pass criteria (R7.3). "I don't know" is a valid answer.
+  It means the unit is not done yet, and the agent points back to the exact
+  page.
+- **R14.8** **No skipped prerequisites.** Every study or build ticket lists
+  the concepts it relies on, each linked to the reading-unit ticket that
+  teaches it. A ticket cannot start until those units are done. The agent
+  creates missing reading-unit tickets or foundation milestones when they are
+  needed (R8). Foundation concepts such as basic electronics, C and "what a
+  microcontroller is" get their own milestone at the start of each project.
+- **R14.9** **Long guides are reference, not assignments.** A long course
+  document or guide is only for looking things up. Reading assignments are
+  always reading units (R14.6). If the agent writes a lesson document, it
+  keeps it to one concept and one reading unit.
 
 ---
 
@@ -329,3 +365,9 @@ Project
   refs/, predict-then-run, no sycophancy, ERRATA.md, spot-check) and R14
   (starting from zero: placement check, prerequisite map, beginner source
   first, no undefined terms).
+- 2026-12-10: v1.3. Agreed through a multiple-choice audit with the learner.
+  Retired R14.1 (placement check). Added R14.5 (assume zero, no entry quiz),
+  R14.6 (reading units: one concept, 30 minutes or less, beginner source then
+  vendor pages), R14.7 (scenario questions and a small task after reading),
+  R14.8 (no skipped prerequisites, foundation milestone per project) and R14.9
+  (long guides are reference only). R7.1 now points to reading units.

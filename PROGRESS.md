@@ -2,9 +2,9 @@
 
 **Project:** Camera on STM32H7 (v2: STM32N6)  
 **Current phase:** Phase 1 — firmware on modules  
-**Current milestone:** P1-M0 Setup & baseline (https://github.com/harisama1/may-anh-stm32h7/milestone/1)  
+**Current milestone:** P1-F Foundations from zero (reading units #350–#364), in parallel with P1-M0 (#2, #3, #5)  
 **Active task:** none  
-**Next step:** #1 Placement check (R14.1)
+**Next step:** #350 F1 – Voltage, current, resistance and Ohm's law
 
 ## Environment (R9.3)
 | Item | Version |
@@ -22,7 +22,7 @@
 ## Phases
 | Phase | Milestones | Status |
 |---|---|---|
-| 1. Firmware on modules | P1-M0…M6 + P1-B (PLAN.md) | guides written, learning not started |
+| 1. Firmware on modules | P1-M0, P1-F, P1-M1…M6 + P1-B (PLAN.md) | guides written, learning not started |
 | 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | P2-M1…M7 + P2-B | guides written (still H723) |
 | 3. Image processing & AI | P3-M1…M5 + P3-B | guides written |
 | 4. v2 on STM32N6 | P4-M1…M6 + P4-B | guides written |
@@ -40,3 +40,4 @@ Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled 
 ## Session notes
 - 2026-12-07: learning rules v1.2 applied to this repo (LOCAL_RULES.md L1–L10); PLAN.md proposed.
 - 2026-12-07: full plan created on GitHub: 29 milestones, 349 issues (#1–#349); PLAN.md regenerated as index.
+- 2026-12-10: RULES v1.3 (learning-rules d93357a): placement check retired; learning = reading units (≤30 min, beginner source then vendor pages) checked afterwards. Added milestone P1-F Foundations from zero, #350–#364; prerequisites linked on #6, #11, #19, #26, #34, #147–#149; #1 closed.

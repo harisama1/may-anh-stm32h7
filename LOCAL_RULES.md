@@ -16,7 +16,7 @@ Agreed with the learner on 2026-12-07.
   Vietnamese explanation), not a table in PROGRESS.md. New terms go there.
 - **L5** (extends R14.2) The chapter-level prerequisite map is
   `docs/img/p1-thu-tu-chuong.drawio.png`. A concept-level map for a chapter is drawn
-  only when the placement check (R14.1) shows gaps in that chapter.
+  only when the learner says a chapter feels like it skips steps (R14.5, R14.8).
 - **L6** Lab answers, measurements and screenshots go in `phase1_module/nhat_ky/`, one
   file per lab. The PR links to them as test evidence (R8.3).
 - **L7** Phase 1 uses **only plug-in modules and DIP parts**: no bare SMD chips, no
