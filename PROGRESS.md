@@ -4,8 +4,8 @@
 **Current phase:** Phase 1 — firmware on modules  
 **Current milestone:** P1-F Foundations from zero (reading units #350–#364), in parallel with P1-M0 (#2, #3, #5)  
 **Near goal (R14.10):** run B0 (#147) — LED blink + UART on the H750 — as soon as possible  
-**Active task:** confirm declared-known groups (R14.11): electronics F1–F4, C F5–F9, MCU-via-Arduino concepts (F11/F12/F15)  
-**Next step:** B0 path = F10 volatile, F13 build/link, F14 clocks, register-level parts of F11/F12/F15, then #147
+**Active task:** #359 F10 volatile (reading unit)  
+**Next step:** B0 path = F10 → F13 build/link → F14 clocks → register parts of F11/F12/F15 → #147
 
 ## Environment (R9.3)
 | Item | Version |
@@ -44,3 +44,4 @@ Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled 
 - 2026-12-07: full plan created on GitHub: 29 milestones, 349 issues (#1–#349); PLAN.md regenerated as index.
 - 2026-12-10: RULES v1.3 (learning-rules d93357a): placement check retired; learning = reading units (≤30 min, beginner source then vendor pages) checked afterwards. Added milestone P1-F Foundations from zero, #350–#364; prerequisites linked on #6, #11, #19, #26, #34, #147–#149; #1 closed.
 - 2026-12-10: RULES v1.4. Learner declared known: basic electronics, C with pointers/structs, MCU via Arduino/ESP32. Near goal = B0. F1 audit stopped (declared known); one confirmation question per group.
+- 2026-12-10: known groups confirmed (one question each): F1–F4 and F5–F9 closed; F11/F12/F15 kept open for register-level parts. Started F10.
