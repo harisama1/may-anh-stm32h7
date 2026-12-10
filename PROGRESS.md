@@ -23,10 +23,10 @@
 ## Phases
 | Phase | Milestones | Status |
 |---|---|---|
-| 1. Firmware on modules | P1-M0, P1-F, P1-M1…M6 + P1-B (PLAN.md) | guides written, learning not started |
-| 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | P2-M1…M7 + P2-B | guides written (still H723) |
-| 3. Image processing & AI | P3-M1…M5 + P3-B | guides written |
-| 4. v2 on STM32N6 | P4-M1…M6 + P4-B | guides written |
+| 1. Firmware on modules | P1-M0, P1-F, P1-M1…M6 (PLAN.md; M3–M6 = capstone only until started) | guides written, learning not started |
+| 2. Own PCB (H723 or H750 + SDRAM, 4 layers) | P2 placeholder | guides written (still H723) |
+| 3. Image processing & AI | P3 placeholder | guides written |
+| 4. v2 on STM32N6 | P4 placeholder | guides written |
 
 ## Prerequisite map (R14.2, L5)
 Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled after the placement check.
@@ -45,3 +45,4 @@ Chapter level: `docs/img/p1-thu-tu-chuong.drawio.png`. Concept status is filled 
 - 2026-12-10: RULES v1.3 (learning-rules d93357a): placement check retired; learning = reading units (≤30 min, beginner source then vendor pages) checked afterwards. Added milestone P1-F Foundations from zero, #350–#364; prerequisites linked on #6, #11, #19, #26, #34, #147–#149; #1 closed.
 - 2026-12-10: RULES v1.4. Learner declared known: basic electronics, C with pointers/structs, MCU via Arduino/ESP32. Near goal = B0. F1 audit stopped (declared known); one confirmation question per group.
 - 2026-12-10: known groups confirmed (one question each): F1–F4 and F5–F9 closed; F11/F12/F15 kept open for register-level parts. Started F10.
+- 2026-12-11: plan condensed: 310 tickets closed as not planned (51 chapter-study, 99 breadth, 125 Phase 2–4 detail, 32 M3–M6 labs, 3 duplicates); 19 milestones closed; Phases 2–4 are placeholders; M1 = B0–B3 path; 44 open tickets. PLAN.md now rendered live from GitHub.
