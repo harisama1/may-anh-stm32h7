@@ -19,7 +19,7 @@ milestones = gh_json("api", f"repos/{REPO}/milestones?state=open&per_page=100")
 issues = gh_json("issue", "list", "-R", REPO, "--state", "open", "--limit", "500",
                  "--json", "number,title,milestone,labels")
 
-ORDER = ["P1-M0", "P1-F", "P1-M1", "P1-M2", "P1-M3", "P1-M4", "P1-M5", "P1-M6", "P2", "P3", "P4"]
+ORDER = ["P1-M0", "P1-S1", "P1-S2", "P1-S3", "P1-S4", "P1-S5", "P1-M2", "P1-M3", "P1-M4", "P1-M5", "P1-M6", "P2", "P3", "P4"]
 
 
 def rank(title):
