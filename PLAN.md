@@ -6,7 +6,7 @@ Condensed on 2026-12-11 (RULES v1.5, R14.9–R14.10): only the near milestones h
 Later milestones keep their gate/capstone ticket; their lab tickets and reading units are created
 just-in-time from the chapter guides when the milestone starts. Phases 2–4 are placeholders.
 
-Open: 11 milestones, 44 issues.
+Open: 14 milestones, 56 issues.
 
 ## [P1-M0 Setup & baseline](https://github.com/harisama1/may-anh-stm32h7/milestone/1)
 
@@ -18,34 +18,67 @@ Environment, missing documents, verify [CHƯA KIỂM], buy parts. (Placement che
 | [#4](https://github.com/harisama1/may-anh-stm32h7/issues/4) | build | P1 Verify remaining [CHƯA KIỂM] facts in Phase 1 (L3) |
 | [#5](https://github.com/harisama1/may-anh-stm32h7/issues/5) | build | P1 Buy and check Phase 1 parts (BOM) |
 
-## [P1-F Foundations from zero](https://github.com/harisama1/may-anh-stm32h7/milestone/30)
+## [P1-S1 Board and ST-Link](https://github.com/harisama1/may-anh-stm32h7/milestone/31)
 
-Reading units for absolute basics (RULES.md R14.5–R14.9): electronics, numbers, C, MCU model, GPIO, build, clocks, UART. Each unit: one concept, ≤30 min, beginner source then vendor pages, then scenario questions and a small task. Required before P1-M1.
-
-| # | Type | Task |
-|---|---|---|
-| [#359](https://github.com/harisama1/may-anh-stm32h7/issues/359) | read | P1 F10 – volatile and compiler optimisation |
-| [#360](https://github.com/harisama1/may-anh-stm32h7/issues/360) | read | P1 F11 – What a microcontroller is; memory map; memory-mapped registers |
-| [#361](https://github.com/harisama1/may-anh-stm32h7/issues/361) | read | P1 F12 – GPIO: input/output modes and the MODER, ODR, BSRR registers |
-| [#362](https://github.com/harisama1/may-anh-stm32h7/issues/362) | read | P1 F13 – From source to running program: compile, link, .elf and .bin, linker script |
-| [#363](https://github.com/harisama1/may-anh-stm32h7/issues/363) | read | P1 F14 – Clocks: internal RC, crystal, PLL; why a peripheral needs its clock enabled |
-| [#364](https://github.com/harisama1/may-anh-stm32h7/issues/364) | read | P1 F15 – UART: asynchronous serial, baud rate, 8N1, TX/RX crossing |
-
-## [P1-M1 Flash & boot basics (B0–B3)](https://github.com/harisama1/may-anh-stm32h7/milestone/2)
-
-Shortest path from an empty folder to flashing three ways: pin map/SWD, B0 blink+UART, map file, B1 option bytes, B2 UART ROM bootloader, B3 USB DFU. Needs P1-F reading units F10–F15.
+Own the link between PC and chip. No C code yet. 5 units of about 1 h. Text: docs/tu_hoc/S1-board-va-st-link.md
 
 | # | Type | Task |
 |---|---|---|
-| [#8](https://github.com/harisama1/may-anh-stm32h7/issues/8) | build | P1 L0.2 – Lập bảng pin map |
-| [#9](https://github.com/harisama1/may-anh-stm32h7/issues/9) | build | P1 L0.3 – Kiểm tra SWD và nguồn |
-| [#10](https://github.com/harisama1/may-anh-stm32h7/issues/10) | build | P1 L0.4 – Logic analyzer |
-| [#13](https://github.com/harisama1/may-anh-stm32h7/issues/13) | build | P1 L1.2 – Đọc map file (lõi) |
-| [#147](https://github.com/harisama1/may-anh-stm32h7/issues/147) | build | P1 B0 – Project đầu tiên: blink + UART |
-| [#148](https://github.com/harisama1/may-anh-stm32h7/issues/148) | build | P1 B1 – Boot đọc từ đâu: đọc option byte bằng code |
-| [#149](https://github.com/harisama1/may-anh-stm32h7/issues/149) | build | P1 B2 – Nói chuyện với ROM bootloader qua UART |
-| [#150](https://github.com/harisama1/may-anh-stm32h7/issues/150) | build | P1 B3 – Nạp qua USB-C (DFU) |
-| [#153](https://github.com/harisama1/may-anh-stm32h7/issues/153) | build | P1 Capstone M1: flash three ways from an empty folder (capstone) |
+| [#365](https://github.com/harisama1/may-anh-stm32h7/issues/365) | read | S1.1 Find the LED, BOOT0 and UART pins |
+| [#366](https://github.com/harisama1/may-anh-stm32h7/issues/366) | read | S1.2 Connect ST-Link and read the chip ID |
+| [#367](https://github.com/harisama1/may-anh-stm32h7/issues/367) | read | S1.3 Memory map |
+| [#368](https://github.com/harisama1/may-anh-stm32h7/issues/368) | read | S1.4 Why a peripheral needs its clock |
+| [#369](https://github.com/harisama1/may-anh-stm32h7/issues/369) | build | S1.5 Capstone: light the LED without code (capstone) |
+
+## [P1-S2 From C source to a running program](https://github.com/harisama1/may-anh-stm32h7/milestone/32)
+
+Build a program from an empty folder and know where every byte goes. 6 units of about 1 h. Text: docs/tu_hoc/S2-tu-c-toi-chip.md
+
+| # | Type | Task |
+|---|---|---|
+| [#370](https://github.com/harisama1/may-anh-stm32h7/issues/370) | read | S2.1 volatile and compiler optimisation |
+| [#371](https://github.com/harisama1/may-anh-stm32h7/issues/371) | read | S2.2 Sections: .text, .data, .bss |
+| [#372](https://github.com/harisama1/may-anh-stm32h7/issues/372) | read | S2.3 Linker script |
+| [#373](https://github.com/harisama1/may-anh-stm32h7/issues/373) | read | S2.4 Vector table and startup code |
+| [#374](https://github.com/harisama1/may-anh-stm32h7/issues/374) | read | S2.5 Flash and debug with GDB |
+| [#375](https://github.com/harisama1/may-anh-stm32h7/issues/375) | build | S2.6 Capstone: a program from an empty folder (capstone) |
+
+## [P1-S3 GPIO and time](https://github.com/harisama1/may-anh-stm32h7/milestone/33)
+
+First half of B0: an LED at exactly 2 Hz, proven by measurement. 5 units of about 1 h. Text: docs/tu_hoc/S3-gpio-va-thoi-gian.md
+
+| # | Type | Task |
+|---|---|---|
+| [#376](https://github.com/harisama1/may-anh-stm32h7/issues/376) | read | S3.1 Light the LED from C |
+| [#377](https://github.com/harisama1/may-anh-stm32h7/issues/377) | read | S3.2 SysTick: counting milliseconds |
+| [#378](https://github.com/harisama1/may-anh-stm32h7/issues/378) | read | S3.3 BSRR and the lost-update bug |
+| [#379](https://github.com/harisama1/may-anh-stm32h7/issues/379) | read | S3.4 Measure with a logic analyzer |
+| [#380](https://github.com/harisama1/may-anh-stm32h7/issues/380) | build | S3.5 Capstone: two independent rates (capstone) |
+
+## [P1-S4 UART](https://github.com/harisama1/may-anh-stm32h7/milestone/34)
+
+Second half of B0: the chip talks to the PC. 5 units of about 1 h. Text: docs/tu_hoc/S4-uart.md
+
+| # | Type | Task |
+|---|---|---|
+| [#381](https://github.com/harisama1/may-anh-stm32h7/issues/381) | read | S4.1 UART frame |
+| [#382](https://github.com/harisama1/may-anh-stm32h7/issues/382) | read | S4.2 Send one character |
+| [#383](https://github.com/harisama1/may-anh-stm32h7/issues/383) | read | S4.3 TXE flag and sending strings |
+| [#384](https://github.com/harisama1/may-anh-stm32h7/issues/384) | read | S4.4 printf over UART |
+| [#385](https://github.com/harisama1/may-anh-stm32h7/issues/385) | build | S4.5 Capstone: B0, LED and UART console (capstone) |
+
+## [P1-S5 Boot, and flashing without ST-Link](https://github.com/harisama1/may-anh-stm32h7/milestone/35)
+
+Flash the same binary over ST-Link, UART and USB. 6 units of about 1 h. Text: docs/tu_hoc/S5-boot-va-nap.md
+
+| # | Type | Task |
+|---|---|---|
+| [#386](https://github.com/harisama1/may-anh-stm32h7/issues/386) | read | S5.1 Where the chip boots from |
+| [#387](https://github.com/harisama1/may-anh-stm32h7/issues/387) | read | S5.2 Flash over UART with stm32flash |
+| [#388](https://github.com/harisama1/may-anh-stm32h7/issues/388) | read | S5.3 Handshake with the ROM bootloader |
+| [#389](https://github.com/harisama1/may-anh-stm32h7/issues/389) | read | S5.4 Get and Get ID commands |
+| [#390](https://github.com/harisama1/may-anh-stm32h7/issues/390) | read | S5.5 Flash over USB (DFU) |
+| [#391](https://github.com/harisama1/may-anh-stm32h7/issues/391) | build | S5.6 Capstone: three ways to flash (capstone) |
 
 ## [P1-M2 Core MCU + gate G1 (Ch.02–06a)](https://github.com/harisama1/may-anh-stm32h7/milestone/3)
 
